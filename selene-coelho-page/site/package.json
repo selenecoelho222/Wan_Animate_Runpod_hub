@@ -1,0 +1,1 @@
+{ "name": "selene-coelho-page", "private": true, "scripts": { "dev": "ENABLE_MOCK_PAY=1 node server.js", "start": "NODE_ENV=production node server.js" } }

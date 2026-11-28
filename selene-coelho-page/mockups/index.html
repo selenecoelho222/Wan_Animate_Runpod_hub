@@ -1,21 +1,22 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="rating" content="RTA-5042-1996-1400-1577-RTA"><title>Selene Coelho Mockups</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&family=Sora:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,800;1,500;1,700;1,800&display=swap">
 <style>
 /* Layout: sticky mockup toolbar, then six screens (gate, landing, unlock, members, chat, legal) in two trust-first looks: Calm (light) and Dusk (dark). */
 :root{
-  --bg:#f5f8fb; --bg2:#ffffff; --fg:#13203a; --muted:#56637a; --accent:#0d7a6f; --accent-fg:#fff; --accent-soft:#dff3ef; --ok:#13795b; --line:#dbe3ee; --warn:#9a5b00; --warn-bg:#fff4dc;
-  --me:#13203a; --me-fg:#fff; --them:#eaf0f7; --them-fg:#13203a;
-  --radius:14px; --fd:'Manrope',system-ui,sans-serif; --fb:'Inter',system-ui,sans-serif; --shadow:0 6px 24px rgba(19,32,58,.08);
+  --bg:#0a0507; --bg2:#180b11; --fg:#f7ede8; --muted:#bba2a4; --accent:#c4174a; --accent-fg:#fff; --gold:#e6bd7c; --accent-soft:#2a1119; --ok:#7fdcb0; --line:#33191f; --warn:#f0c36a; --warn-bg:#2c2412;
+  --me:#c4174a; --me-fg:#fff; --them:#241118; --them-fg:#f7ede8;
+  --hero-fg:#fff; --silk-bg:#12050a;
+  --radius:16px; --fd:'Playfair Display',Georgia,serif; --fb:'Inter',system-ui,sans-serif; --shadow:0 10px 40px rgba(0,0,0,.5);
   --tool-bg:#000; --tool-fg:#eee;
 }
-:root[data-dir="dusk"]{
-  --bg:#0e1424; --bg2:#172036; --fg:#eef1f8; --muted:#9aa7c2; --accent:#e5b95c; --accent-fg:#1b1405; --accent-soft:#2a2a2a; --ok:#6fd3a7; --line:#27324f; --warn:#f0c36a; --warn-bg:#2c2412;
-  --me:#e5b95c; --me-fg:#1b1405; --them:#1e2944; --them-fg:#eef1f8;
-  --fd:'Sora',system-ui,sans-serif; --shadow:0 8px 28px rgba(0,0,0,.35);
+:root[data-dir="glow"]{
+  --bg:#fff2ee; --bg2:#ffffff; --fg:#2b0c1c; --muted:#7c5463; --accent:#e0215f; --accent-fg:#fff; --gold:#ff8a5c; --accent-soft:#ffe1e6; --ok:#12805c; --line:#f4cdd0; --warn:#9a5b00; --warn-bg:#fff0d2;
+  --me:#e0215f; --me-fg:#fff; --them:#ffe3e8; --them-fg:#2b0c1c;
+  --silk-bg:#2a0720; --fd:'DM Serif Display',Georgia,serif; --shadow:0 10px 36px rgba(160,30,80,.18);
 }
-*{box-sizing:border-box}
 [hidden]{display:none!important}
+*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--fb)}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
@@ -30,13 +31,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tool button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-h1,h2,h3{font-family:var(--fd);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--fd);font-weight:700;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
+h2 em,h1 em{font-style:italic}
+.side h3,.sum h3,.step h3,.profile h3,.safe b,.plan b{font-family:var(--fb);font-weight:600;letter-spacing:0}
 .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--accent-fg);border:1px solid var(--accent);border-radius:99px;padding:13px 24px;font-weight:600;cursor:pointer;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 60%,var(--gold)));color:var(--accent-fg);border:1px solid transparent;box-shadow:0 6px 22px color-mix(in srgb,var(--accent) 40%,transparent);border-radius:99px;padding:13px 24px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line);box-shadow:none}
 .btn.sm{padding:8px 16px;font-size:14px}
 .btn:hover{filter:brightness(1.07)}
-.moon{width:var(--ms,44px);aspect-ratio:1;border-radius:50%;background:var(--accent);box-shadow:inset calc(var(--ms,44px)*-.2) 0 0 0 var(--bg2);flex:none}
+.moon{width:var(--ms,44px);aspect-ratio:1;border-radius:50%;background:linear-gradient(140deg,var(--gold),var(--accent));box-shadow:inset calc(var(--ms,44px)*-.2) 0 0 0 var(--bg2);flex:none}
 .badge18{display:inline-grid;place-items:center;border:2px solid var(--accent);color:var(--accent);border-radius:50%;width:2.4em;aspect-ratio:1;font-weight:800;font-size:13px}
 .chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--bg2);border-radius:99px;padding:5px 12px;font-size:13px}
 .chip.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
@@ -185,13 +188,38 @@ dialog textarea,dialog input[type=text]{width:100%;background:var(--bg);border:1
 .ltabs button{background:transparent;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:13px;cursor:pointer}
 .ltabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .draft{border:1px dashed var(--accent);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--fg)!important}.upd{font-size:13px}
+
+/* hero */
+.hero2{position:relative;overflow:hidden;color:var(--hero-fg);background:var(--silk-bg);min-height:min(88vh,760px);display:flex;flex-direction:column}
+.hero2 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero2 .veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.25),transparent 30%,transparent 86%,var(--bg));pointer-events:none}
+.hero2 .wrap{position:relative;flex:1;display:flex}
+.hero2 .in{width:100%;display:flex;flex-direction:column}
+.hero2 .brand,.hero2 .badge18{color:#fff}
+.hero2 .badge18{border-color:#fff}
+.hero2 .btn.ghost{color:#fff;border-color:rgba(255,255,255,.45);backdrop-filter:blur(6px);background:rgba(255,255,255,.08)}
+.heroin{flex:1;display:grid;gap:28px;align-items:end;padding-block:40px 96px}
+@media(min-width:900px){.heroin{grid-template-columns:1.5fr 1fr}}
+.big{font-family:var(--fd);font-style:italic;font-weight:700;font-size:clamp(46px,9.5vw,112px);line-height:.98;letter-spacing:-.02em;margin:14px 0 18px;background:linear-gradient(100deg,#fff 5%,#f6dcb0 50%,#ff9ab0 95%);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+.hero2 .eyebrow{color:rgba(255,255,255,.75)}
+.hero2 .lead{color:rgba(255,255,255,.86);font-size:19px;max-width:44ch;margin:0 0 26px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chips .chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;backdrop-filter:blur(6px)}
+.glass{background:rgba(20,6,12,.45);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;border-radius:var(--radius);box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.glass .chip.ok{color:#9cf0c8;background:rgba(0,0,0,.25)}
+.glass li::before{color:#9cf0c8}
+.glass .sample{background:rgba(0,0,0,.35)}
+#gate{background-size:cover;background-position:center}
+.gatebox{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:color-mix(in srgb,var(--bg2) 82%,transparent)}
+.tile{background-size:cover;background-position:center}
+.band h2{font-size:clamp(30px,5vw,48px)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 
 <div class="tool"><div class="wrap"><div class="in">
   <div class="grp" role="group" aria-label="Design direction"><b>Look</b>
-    <button data-dir="calm" aria-pressed="true">A · Calm (light)</button>
-    <button data-dir="dusk" aria-pressed="false">B · Dusk (dark)</button>
+    <button data-dir="velvet" aria-pressed="true">A · Velvet (dark)</button>
+    <button data-dir="glow" aria-pressed="false">B · Glow (warm)</button>
   </div>
   <div class="grp" role="group" aria-label="Screen"><b>Screen</b>
     <button data-screen="gate" aria-pressed="true">1 Age gate</button>
@@ -208,7 +236,7 @@ dialog textarea,dialog input[type=text]{width:100%;background:var(--bg);border:1
   <div class="gatebox card">
     <div class="moon" style="--ms:56px"></div>
     <span class="badge18">18+</span>
-    <h1>This page is for adults</h1>
+    <h1><em>Adults</em> only</h1>
     <p>Selene Coelho's private page has explicit adult content. Enter your date of birth to continue. You must be at least 18, or the legal age where you live.</p>
     <div class="dob"><input id="dobD" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day"><input id="dobM" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month"><input id="dobY" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year"></div>
     <label class="chk"><input type="checkbox" id="gateChk"> I am an adult, I choose to view adult content, and it is legal where I live. I accept the Terms.</label>
@@ -221,21 +249,27 @@ dialog textarea,dialog input[type=text]{width:100%;background:var(--bg);border:1
 
 <!-- 2 LANDING -->
 <section id="landing" class="screen" hidden>
+  <div class="hero2">
+    <canvas id="silk" aria-hidden="true"></canvas><div class="veil"></div>
+    <div class="wrap"><div class="in">
+      <div class="nav"><div class="brand"><span class="moon"></span>Selene Coelho</div><div class="row"><span class="badge18">18+</span><button class="btn sm" data-go="unlock">Unlock</button></div></div>
+      <div class="heroin">
+        <div>
+          <div class="eyebrow">Selene Coelho · Private page · 18+</div>
+          <h1 class="big">Come a little closer.</h1>
+          <p class="lead">The photos and videos I keep off the timeline. Unlock my page, then talk to me in the chat. I answer myself.</p>
+          <div class="cta"><button class="btn" data-go="unlock">Unlock Selene · from €4.99</button><button class="btn ghost" data-go="chat">Peek at the chat</button></div>
+          <div class="chips"><span class="chip">✓ Identity verified</span><span class="chip">🔒 Secure checkout</span><span class="chip">🧾 Discreet billing</span><span class="chip">⟲ No auto-renew</span></div>
+        </div>
+        <div class="glass profile" style="padding:22px">
+          <div class="top"><div class="moon av"></div><div><h3 style="font-size:20px;color:#fff">Selene Coelho</h3><span class="chip ok">✓ Identity verified</span></div></div>
+          <ul><li>Made by me, an adult, by choice</li><li>I reply in the chat myself</li><li>Personal requests are protected until I deliver</li><li>Real support by email within 2 working days</li></ul>
+          <span class="sample">Sample copy. Final wording is yours.</span>
+        </div>
+      </div>
+    </div></div>
+  </div>
   <div class="wrap"><div class="in">
-    <div class="nav"><div class="brand"><span class="moon"></span>Selene Coelho</div><div class="row"><span class="badge18">18+</span><button class="btn sm" data-go="unlock">Unlock</button></div></div>
-    <div class="hero">
-      <div>
-        <div class="eyebrow">Official page · Adults only</div>
-        <h1 style="margin-top:12px">Selene's private page.<br>Real, verified, safe to pay.</h1>
-        <p class="lead">Photos and videos I don't share anywhere else. Pay once to get in, then message me in the chat. You see the price before you pay, nothing renews, and you can ask for help any time.</p>
-        <div class="cta"><button class="btn" data-go="unlock">See access options · from €4.99</button><button class="btn ghost" data-go="chat">Peek at the chat</button></div>
-      </div>
-      <div class="card profile">
-        <div class="top"><div class="moon av"></div><div><h3>Selene Coelho</h3><span class="chip ok">✓ Identity verified</span></div></div>
-        <ul><li>Content made by me, an adult, by choice</li><li>I reply in the chat myself</li><li>Paid requests are protected until I deliver</li><li>Help by email within 2 working days</li></ul>
-        <span class="sample">Sample copy. Final wording is yours.</span>
-      </div>
-    </div>
     <div class="trustbar">
       <div><i>🔒</i><span><b>Secure checkout</b>Card details go to the payment provider, never to this site.</span></div>
       <div><i>🧾</i><span><b>Discreet billing</b>Your statement shows a neutral name.</span></div>
@@ -245,13 +279,13 @@ dialog textarea,dialog input[type=text]{width:100%;background:var(--bg);border:1
   </div></div>
 
   <div class="wrap band"><div class="in">
-    <h2>What's inside</h2>
+    <h2>What's <em>inside</em></h2>
     <p class="sub">A look at the covers. They stay blurred until you unlock, so nothing explicit shows before you decide.</p>
     <div class="grid" id="previewGrid"></div>
   </div></div>
 
   <div class="wrap band" style="background:var(--bg2)"><div class="in">
-    <h2>How it works</h2>
+    <h2>How it <em>works</em></h2>
     <p class="sub">Four steps. You choose each one.</p>
     <div class="steps">
       <div class="card step"><h3>Confirm you're an adult</h3><p>A quick age check protects everyone, including you.</p></div>
@@ -262,7 +296,7 @@ dialog textarea,dialog input[type=text]{width:100%;background:var(--bg);border:1
   </div></div>
 
   <div class="wrap band"><div class="in">
-    <h2>How we protect you</h2>
+    <h2>How we <em>protect</em> you</h2>
     <p class="sub">The things that make it safe to pay here.</p>
     <div class="safe">
       <div class="card"><b>Your money is protected</b>Personal requests are held by the payment provider until I deliver. If I don't deliver in 7 days, you get it back.</div>
@@ -299,7 +333,7 @@ dialog textarea,dialog input[type=text]{width:100%;background:var(--bg);border:1
     <div class="unl">
       <div>
         <div class="eyebrow">Step 2 of 3</div>
-        <h2 style="font-size:clamp(28px,5vw,44px);margin:8px 0 6px">Choose your access</h2>
+        <h2 style="font-size:clamp(32px,5.5vw,52px);margin:8px 0 6px">Choose your <em>access</em></h2>
         <p class="sub">You pay once. You can see the total on the right before anything is charged.</p>
         <div class="plans" role="radiogroup" aria-label="Access pass">
           <div class="plan" role="radio" aria-checked="false" tabindex="0" data-k="day" data-n="Day pass" data-p="4.99"><span class="dot"></span><span><b>Day pass</b><span class="d">24 hours of access. A cheap way to look around.</span></span><span class="price">€4.99</span></div>
@@ -392,8 +426,8 @@ dialog textarea,dialog input[type=text]{width:100%;background:var(--bg);border:1
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
   function open(d){if(d.showModal)d.showModal();else d.setAttribute('open','')}
   function close(d){if(d.close)d.close();else d.removeAttribute('open')}
-  function setDir(d){root.setAttribute('data-dir',d);$$('[data-dir]',$('.tool')).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.dir===d)});store('sc2-dir',d)}
-  function setScreen(s){$$('section.screen').forEach(function(x){x.hidden=x.id!==s});$$('[data-screen]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.screen===s)});window.scrollTo(0,0);if(s==='chat'){var m=$('#msgs');m.scrollTop=m.scrollHeight}}
+  function setDir(d){root.setAttribute('data-dir',d);$$('[data-dir]',$('.tool')).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.dir===d)});store('sc3-dir',d);if(window.__redraw)window.__redraw()}
+  function setScreen(s){$$('section.screen').forEach(function(x){x.hidden=x.id!==s});$$('[data-screen]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.screen===s)});window.scrollTo(0,0);if(s==='landing'&&window.__redraw)requestAnimationFrame(window.__redraw);if(s==='chat'){var m=$('#msgs');m.scrollTop=m.scrollHeight}}
   $$('[data-dir]',$('.tool')).forEach(function(b){b.onclick=function(){setDir(b.dataset.dir)}});
   $$('[data-screen]').forEach(function(b){b.onclick=function(){if(b.dataset.screen==='legal')showLegal('terms');else setScreen(b.dataset.screen)}});
   document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)setScreen(g.dataset.go);var l=e.target.closest('[data-legal]');if(l)showLegal(l.dataset.legal)});
@@ -405,11 +439,31 @@ dialog textarea,dialog input[type=text]{width:100%;background:var(--bg);border:1
   // tiles
   var pal=[['#6a7fb0','#1d2a4a'],['#4f8f8a','#10302f'],['#b08a6a','#3a2416'],['#8a6ab0','#2a1a40'],['#b06a86','#40182a'],['#6a9ab0','#12303f'],['#a8a05a','#35310f'],['#5a78b0','#16264a'],['#b0746a','#40201a']];
   var items=[['Moonlit','photo','24 photos'],['After dark','video','12:40'],['Silk','photo','31 photos'],['Rooftop','video','08:15'],['Velvet room','photo','18 photos'],['Golden hour','photo','27 photos'],['For you · Mar','custom','Video 03:12'],['Sunday slow','photo','22 photos'],['Midnight swim','video','05:48']];
-  function tile(it,i,locked){var c=pal[i%pal.length];return '<div class="tile'+(locked?' locked':'')+'" data-t="'+it[1]+'" style="--t1:'+c[0]+';--t2:'+c[1]+'">'+(it[1]!=='photo'?'<div class="play"><i>▶</i></div>':'')+(locked?'<div class="lock">Unlock to view<br>18+</div>':'<div class="wm">MEMBER 48213</div>')+'<div class="cap"><span>'+it[0]+'</span><span>'+it[2]+'</span></div></div>'}
+  function tile(it,i,locked){return '<div class="tile'+(locked?' locked':'')+'" data-t="'+it[1]+'" data-i="'+i+'">'+(it[1]!=='photo'?'<div class="play"><i>▶</i></div>':'')+(locked?'<div class="lock">Unlock to view<br>18+</div>':'<div class="wm">MEMBER 48213</div>')+'<div class="cap"><span>'+it[0]+'</span><span>'+it[2]+'</span></div></div>'}
   $('#previewGrid').innerHTML=items.slice(0,6).map(function(it,i){return tile(it,i,true)}).join('');
   $('#memGrid').innerHTML=items.map(function(it,i){return tile(it,i,false)}).join('');
   $$('.filters button').forEach(function(b){b.onclick=function(){$$('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$$('#memGrid .tile').forEach(function(t){t.hidden=!(b.dataset.f==='all'||t.dataset.t===b.dataset.f)})}});
 
+  // silk art: soft flowing light lines drawn on canvas
+  var PALS={velvet:['#2a0610','#8a1236','#c4174a','#f0c27c'],glow:['#3a0a2e','#d11a63','#ff5d7e','#ffb27a']};
+  function pal3(){return PALS[root.getAttribute('data-dir')]||PALS.velvet}
+  function hexA(h,a){return 'rgba('+parseInt(h.slice(1,3),16)+','+parseInt(h.slice(3,5),16)+','+parseInt(h.slice(5,7),16)+','+a+')'}
+  function paint(ctx,w,h,t,seed,pl,lines){
+    ctx.globalCompositeOperation='source-over';var g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,pl[0]);g.addColorStop(1,'#050204');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    ctx.globalCompositeOperation='lighter';ctx.lineWidth=Math.max(1,w/900*1.6);
+    for(var k=0;k<lines;k++){var u=k/lines;ctx.beginPath();
+      for(var x=0;x<=w+8;x+=Math.max(6,w/120)){var n=x/w;
+        var y=h*(.2+.6*u)+Math.sin(n*3.1+t+seed+u*2.6)*h*.13+Math.sin(n*6.4-t*.8+seed*1.7+u*5)*h*.05+Math.sin(n*1.3+seed*.6)*h*.1;
+        if(x)ctx.lineTo(x,y);else ctx.moveTo(x,y)}
+      ctx.strokeStyle=hexA(pl[1+k%3],.2);ctx.stroke()}}
+  function still(w,h,seed,lines){var c=document.createElement('canvas');c.width=w;c.height=h;paint(c.getContext('2d'),w,h,0,seed,pal3(),lines||44);return 'url('+c.toDataURL('image/jpeg',.82)+')'}
+  function artAll(){$$('.tile').forEach(function(t){t.style.backgroundImage=still(240,320,+t.dataset.i*1.37+.5)});$('#gate').style.backgroundImage=still(640,640,2.2,60)}
+  var hero=$('#silk'),hc=hero.getContext('2d'),tt=0,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fit(){hero.width=Math.max(320,hero.clientWidth*.75);hero.height=Math.max(320,hero.clientHeight*.75);paint(hc,hero.width,hero.height,tt,1.1,pal3(),70)}
+  function loop(){if(!document.hidden&&!$('#landing').hidden&&!reduce&&hero.clientWidth){tt+=.006;if(hero.width<10)fit();paint(hc,hero.width,hero.height,tt,1.1,pal3(),70)}requestAnimationFrame(loop)}
+  window.__redraw=function(){artAll();if(!$('#landing').hidden&&hero.clientWidth)fit()};
+  window.addEventListener('resize',function(){if(!$('#landing').hidden)fit()});
+  artAll();requestAnimationFrame(loop);
   // gate
   $('#gateGo').onclick=function(){var d=+$('#dobD').value,m=+$('#dobM').value,y=+$('#dobY').value,err=$('#gateErr');
     if(!d||!m||!y||y<1900||m>12||d>31){err.textContent='Enter a valid date of birth.';return}
@@ -460,7 +514,7 @@ dialog textarea,dialog input[type=text]{width:100%;background:var(--bg);border:1
     if(c){reqs[c.dataset.cancel].s=4;card(c.dataset.cancel)}});
   $('#reportBtn').onclick=function(){open($('#repD'))};$('#repX').onclick=function(){close($('#repD'))};$('#repGo').onclick=function(){close($('#repD'));add('Report sent to moderators. Thank you.','sys')};
 
-  var sd=store('sc2-dir');setDir(sd==='dusk'?'dusk':'calm');
+  var sd=store('sc3-dir');setDir(sd==='glow'?'glow':'velvet');
 })();
 </script>
 </html>

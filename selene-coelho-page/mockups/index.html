@@ -1,0 +1,299 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="rating" content="adult"><meta name="RATING" content="RTA-5042-1996-1400-1577-RTA">
+<title>Selene Coelho Mockups</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Unbounded:wght@400;600;800&display=swap">
+<style>
+/* Layout: sticky mockup toolbar, then one of four screens (age gate, locked landing, unlock, members) restyled by three directions. */
+:root{
+  --bg:#0b0b10; --bg2:#14141c; --fg:#ecebf2; --muted:#9a98a8; --accent:#a3213f; --accent-fg:#fff; --accent2:#cfd3e6; --line:#2a2a36;
+  --radius:4px; --fd:'Cormorant Garamond',Georgia,serif; --fb:'Inter',system-ui,sans-serif; --dw:600; --dtrack:0; --dcase:none;
+  --tool-bg:#000; --tool-fg:#ecebf2;
+}
+:root[data-dir="rosa"]{
+  --bg:#fff4f1; --bg2:#ffe3dd; --fg:#2a1520; --muted:#7d5a64; --accent:#e5446d; --accent-fg:#fff; --accent2:#2a1520; --line:#f0c7c4;
+  --radius:22px; --fd:'Bricolage Grotesque',system-ui,sans-serif; --dw:800; --dtrack:-0.03em;
+}
+:root[data-dir="neon"]{
+  --bg:#0a0618; --bg2:#150c2e; --fg:#f4eeff; --muted:#a79bc9; --accent:#ff2e93; --accent-fg:#fff; --accent2:#30e3ff; --line:#2f1d5c;
+  --radius:0px; --fd:'Unbounded',system-ui,sans-serif; --dw:800; --dtrack:-0.02em; --dcase:uppercase;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--fb)}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:1100px;margin:0 auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--tool-bg);z-index:30}
+.tool{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--tool-bg);color:var(--tool-fg);border-bottom:1px solid #333;padding-block:8px;font-size:13px}
+.tool .in{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.tool .grp{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.tool b{font-weight:600;opacity:.6;margin-right:4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.tool button{background:transparent;border:1px solid #444;border-radius:99px;padding:4px 12px;cursor:pointer;color:#ddd}
+.tool button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+
+/* shared site bits */
+h1,h2,h3{font-family:var(--fd);font-weight:var(--dw);letter-spacing:var(--dtrack);text-transform:var(--dcase);line-height:1.05;margin:0;text-wrap:balance}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-fg);border:0;border-radius:var(--radius);padding:14px 26px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.1)}
+.moon{width:var(--ms,120px);aspect-ratio:1;border-radius:50%;background:var(--accent2);box-shadow:inset calc(var(--ms,120px)*-.22) 0 0 0 var(--bg),0 0 60px color-mix(in srgb,var(--accent2) 35%,transparent);flex:none}
+:root[data-dir="rosa"] .moon{background:var(--accent);box-shadow:inset calc(var(--ms,120px)*-.22) 0 0 0 var(--bg),0 0 0 0 transparent}
+.badge18{display:inline-grid;place-items:center;border:2px solid var(--accent);color:var(--accent);border-radius:50%;width:2.4em;aspect-ratio:1;font-weight:800;font-size:15px}
+section.screen{min-height:70vh}
+
+/* AGE GATE */
+#gate{display:grid;place-items:center;padding-block:48px;background:radial-gradient(120% 80% at 50% 0,var(--bg2),var(--bg))}
+.gatebox{max-width:460px;width:100%;text-align:center;display:grid;gap:18px;justify-items:center}
+.gatebox h1{font-size:clamp(34px,7vw,52px)}
+.gatebox p{margin:0;color:var(--muted)}
+.dob{display:grid;grid-template-columns:1fr 1.3fr 1.5fr;gap:8px;width:100%}
+.dob input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:12px;text-align:center}
+.chk{display:flex;gap:10px;text-align:left;font-size:14px;color:var(--muted);align-items:flex-start}
+.chk input{margin-top:4px;accent-color:var(--accent)}
+.gatebox .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.err{color:#ff7a8a;font-size:14px;min-height:1.4em}
+.fine{font-size:12px}
+
+/* LANDING */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:var(--dw);font-size:20px;text-transform:var(--dcase);letter-spacing:var(--dtrack)}
+.brand .moon{--ms:26px}
+.hero{display:grid;gap:36px;padding-block:48px 56px;align-items:center}
+.hero h1{font-size:clamp(44px,9vw,96px)}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:46ch;margin:18px 0 26px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero .art{display:grid;place-items:center;position:relative}
+:root[data-dir="eclipse"] .hero{text-align:center;justify-items:center}
+:root[data-dir="eclipse"] .hero .cta{justify-content:center}
+:root[data-dir="eclipse"] .hero .art{order:-1}
+:root[data-dir="eclipse"] .hero .moon{--ms:160px}
+:root[data-dir="rosa"] .hero .moon{--ms:220px}
+@media(min-width:820px){
+  :root[data-dir="rosa"] .hero{grid-template-columns:1.2fr 1fr}
+  :root[data-dir="neon"] .hero{grid-template-columns:1.4fr 1fr}
+}
+:root[data-dir="neon"] .hero h1{font-size:clamp(34px,7.4vw,76px)}
+:root[data-dir="neon"] .hero .moon{--ms:200px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:inset -44px 0 0 0 var(--bg),0 0 80px rgba(255,46,147,.5)}
+:root[data-dir="neon"] .btn{box-shadow:4px 4px 0 var(--accent2)}
+.ticker{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding-block:10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.ticker span{display:inline-block;padding-right:2em;animation:tick 30s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.ticker span{animation:none}}
+.band{padding-block:56px}
+.band h2{font-size:clamp(28px,5vw,44px);margin-bottom:8px}
+.band .sub{color:var(--muted);margin:0 0 28px;max-width:56ch}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tile{position:relative;aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,var(--t1,#555),var(--t2,#222));border:1px solid var(--line);min-width:0}
+.tile.locked::before{content:"";position:absolute;inset:0;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 35%,transparent)}
+.tile .lock{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:8px}
+.tile .cap{position:absolute;left:10px;right:10px;bottom:8px;font-size:12px;display:flex;justify-content:space-between;gap:6px;text-shadow:0 1px 6px #000;color:#fff}
+.tile .play{position:absolute;inset:0;display:grid;place-items:center}
+.tile .play i{width:46px;aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.5);display:grid;place-items:center;color:#fff;font-style:normal}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));counter-reset:s}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--bg2);counter-increment:s}
+.step::before{content:counter(s);font-family:var(--fd);font-weight:var(--dw);font-size:34px;color:var(--accent);display:block;margin-bottom:6px}
+.step h3{font-size:20px;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.safe{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.safe div{padding:16px 18px;border-left:3px solid var(--accent);background:var(--bg2);border-radius:0 var(--radius) var(--radius) 0;font-size:15px}
+.safe b{display:block;margin-bottom:2px}
+footer{border-top:1px solid var(--line);padding-block:32px;font-size:13px;color:var(--muted)}
+footer .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
+footer p{margin:0 0 8px;max-width:80ch}
+
+/* UNLOCK */
+.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:28px}
+.plan{border:1px solid var(--line);background:var(--bg2);border-radius:var(--radius);padding:26px;display:grid;gap:12px;align-content:start;min-width:0}
+.plan.pop{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.plan .price{font-family:var(--fd);font-weight:var(--dw);font-size:44px;letter-spacing:var(--dtrack)}
+.plan ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.secure{margin-top:22px;font-size:13px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.secure span{border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+dialog{border:1px solid var(--line);background:var(--bg2);color:var(--fg);border-radius:var(--radius);max-width:420px;width:calc(100% - 32px);padding:26px}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h3{font-size:24px;margin-bottom:8px}
+dialog p{color:var(--muted);margin:0 0 16px;font-size:15px}
+
+/* MEMBERS */
+.mhead{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding-block:28px 8px}
+.pill{border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:3px 12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.filters button{background:transparent;border:1px solid var(--line);border-radius:99px;padding:6px 16px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.wm{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:rgba(255,255,255,.28);transform:rotate(-24deg);pointer-events:none;letter-spacing:.2em}
+.note{margin:36px 0 0;padding:14px 18px;border:1px dashed var(--line);border-radius:var(--radius);font-size:13px;color:var(--muted)}
+</style>
+
+<div class="tool"><div class="wrap"><div class="in">
+  <div class="grp" role="group" aria-label="Design direction"><b>Direction</b>
+    <button data-dir="eclipse" aria-pressed="true">A · Eclipse</button>
+    <button data-dir="rosa" aria-pressed="false">B · Rosa</button>
+    <button data-dir="neon" aria-pressed="false">C · Neon</button>
+  </div>
+  <div class="grp" role="group" aria-label="Screen"><b>Screen</b>
+    <button data-screen="gate" aria-pressed="true">1 Age gate</button>
+    <button data-screen="landing" aria-pressed="false">2 Locked page</button>
+    <button data-screen="unlock" aria-pressed="false">3 Unlock</button>
+    <button data-screen="members" aria-pressed="false">4 Members</button>
+  </div>
+</div></div></div>
+
+<!-- 1 AGE GATE -->
+<section id="gate" class="screen wrap">
+  <div class="gatebox">
+    <div class="moon" style="--ms:72px"></div>
+    <span class="badge18">18+</span>
+    <h1>Adults only</h1>
+    <p>Selene Coelho's page contains explicit adult material. Enter your date of birth to continue. You must be at least 18 years old, or the legal age of majority where you live.</p>
+    <form id="gateForm" class="dob" novalidate aria-label="Date of birth">
+      <input id="dobD" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day">
+      <input id="dobM" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month">
+      <input id="dobY" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year">
+    </form>
+    <label class="chk"><input type="checkbox" id="gateChk"> I am an adult, I choose to view adult content, and it is legal where I live. I accept the Terms.</label>
+    <div class="err" id="gateErr" role="alert"></div>
+    <div class="row">
+      <button class="btn" id="gateGo" type="button">Enter</button>
+      <a class="btn ghost" href="https://www.google.com" target="_blank" rel="noopener">Leave</a>
+    </div>
+    <p class="fine">Mockup note: a real launch needs verified age checks (ID or face estimation by a provider), not only a date field. See the safety panel on screen 2.</p>
+  </div>
+</section>
+
+<!-- 2 LANDING -->
+<section id="landing" class="screen" hidden>
+  <div class="wrap"><div class="in">
+    <div class="nav">
+      <div class="brand"><span class="moon"></span>Selene Coelho</div>
+      <div style="display:flex;gap:10px;align-items:center"><span class="badge18" style="font-size:12px">18+</span><button class="btn" data-go="unlock">Unlock</button></div>
+    </div>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Private page · Adults only</div>
+        <h1 style="margin-top:12px">Selene<br>Coelho</h1>
+        <p class="lead">Photos and videos I don't post anywhere else. One small payment opens the whole page. No subscription trap, no tracking.</p>
+        <div class="cta"><button class="btn" data-go="unlock">Unlock the page · from €4.99</button><button class="btn ghost" data-go="members">See inside</button></div>
+      </div>
+      <div class="art"><div class="moon"></div></div>
+    </div>
+  </div></div>
+  <div class="ticker"><span>New set every week · Private · Adults only · Pay once, no auto-renew · Discreet billing · New set every week · Private · Adults only · Pay once, no auto-renew · Discreet billing ·</span></div>
+
+  <div class="wrap band"><div class="in">
+    <h2>A look behind the lock</h2>
+    <p class="sub">Previews stay blurred until you unlock. Placeholders below stand in for real covers.</p>
+    <div class="grid" id="previewGrid"></div>
+  </div></div>
+
+  <div class="wrap band" style="background:var(--bg2)"><div class="in">
+    <h2>How it works</h2>
+    <p class="sub">Three steps, in this order.</p>
+    <div class="steps">
+      <div class="step"><h3>Confirm you're an adult</h3><p>A quick age check before anything is shown or sold.</p></div>
+      <div class="step"><h3>Pick a pass</h3><p>Day, month or lifetime. Paid once, never renewed on its own.</p></div>
+      <div class="step"><h3>Walk right in</h3><p>The page unlocks on this device straight after payment.</p></div>
+    </div>
+  </div></div>
+
+  <div class="wrap band"><div class="in">
+    <h2>Safety and compliance</h2>
+    <p class="sub">What the real site must have before launch. The mockup shows where each one lives.</p>
+    <div class="safe">
+      <div><b>Verified age check</b>Third-party ID or face-estimate check before payment. Required in the UK, EU member states and many US states.</div>
+      <div><b>Only adults, only consenting</b>Every person shown is an adult who consented. Keep ID and consent records on file (2257-style).</div>
+      <div><b>Protected media</b>Signed, expiring links, no right-click download, visible watermark with the member's ID.</div>
+      <div><b>Private billing</b>Neutral name on bank statements. No card data touches this site; the payment provider holds it.</div>
+      <div><b>Search engines kept out</b><code>noindex</code>, RTA label header, parental-control friendly.</div>
+      <div><b>Takedown and report</b>Report button on every item, DMCA contact, content-removal page, cookie-free analytics.</div>
+    </div>
+  </div></div>
+
+  <footer class="wrap"><div class="in">
+    <div class="links"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">DMCA</a><a href="#">Record-keeping statement</a><a href="#">Report content</a><a href="#">Contact</a></div>
+    <p>All performers are 18 or older. This site contains sexually explicit material intended for adults only. Labelled RTA.</p>
+    <p>© 2026 Selene Coelho. All rights reserved.</p>
+  </div></footer>
+</section>
+
+<!-- 3 UNLOCK -->
+<section id="unlock" class="screen wrap" hidden>
+  <div class="in band">
+    <div class="eyebrow">Step 2 of 3</div>
+    <h2 style="margin-top:8px;font-size:clamp(34px,6vw,60px)">Unlock Selene's page</h2>
+    <p class="sub">Choose how long you want access. You pay once. Nothing renews.</p>
+    <div class="plans">
+      <div class="plan"><span class="tag">Try it</span><h3>Day pass</h3><div class="price">€4.99</div><ul><li>24 hours of access</li><li>All photo sets</li><li>Streaming only</li></ul><button class="btn ghost" data-plan="Day pass · €4.99">Choose</button></div>
+      <div class="plan pop"><span class="tag">Most chosen</span><h3>30 days</h3><div class="price">€9.99</div><ul><li>30 days of access</li><li>Photos and videos</li><li>New sets as they land</li></ul><button class="btn" data-plan="30 days · €9.99">Choose</button></div>
+      <div class="plan"><span class="tag">Keep it</span><h3>Lifetime</h3><div class="price">€29</div><ul><li>Access with no end date</li><li>Everything, plus future sets</li><li>Priority requests</li></ul><button class="btn ghost" data-plan="Lifetime · €29">Choose</button></div>
+    </div>
+    <div class="secure"><span>Discreet billing</span><span>No auto-renew</span><span>Card data held by the payment provider</span><span>Prices are placeholders</span></div>
+  </div>
+  <dialog id="pay">
+    <h3>Checkout</h3>
+    <p id="payPlan"></p>
+    <p>Payment provider goes here. We pick it later (card, crypto or a high-risk-friendly processor). This button only simulates a successful payment.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="payGo">Simulate payment</button><button class="btn ghost" id="payX">Cancel</button></div>
+  </dialog>
+</section>
+
+<!-- 4 MEMBERS -->
+<section id="members" class="screen wrap" hidden>
+  <div class="in">
+    <div class="mhead">
+      <div class="brand"><span class="moon"></span>Selene Coelho</div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="pill">Unlocked · 30 days left</span><button class="btn ghost" data-go="landing">Log out</button></div>
+    </div>
+    <h2 style="font-size:clamp(30px,5vw,48px)">Welcome in</h2>
+    <p class="sub" style="color:var(--muted);margin:6px 0 0">Newest first. Every item carries a watermark with your member ID.</p>
+    <div class="filters" role="group" aria-label="Filter"><button data-f="all" aria-pressed="true">All</button><button data-f="photo" aria-pressed="false">Photos</button><button data-f="video" aria-pressed="false">Videos</button></div>
+    <div class="grid" id="memGrid"></div>
+    <div class="note">Placeholders only. Real covers, sets and videos come from you. Media will be served through expiring links so files can't be shared by URL.</div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.documentElement, $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
+  function setDir(d){root.setAttribute('data-dir',d);$$('[data-dir]',$('.tool')).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.dir===d)});store('sc-dir',d)}
+  function setScreen(s){$$('section.screen').forEach(function(x){x.hidden=x.id!==s});$$('[data-screen]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.screen===s)});window.scrollTo(0,0)}
+  $$('[data-dir]',$('.tool')).forEach(function(b){b.onclick=function(){setDir(b.dataset.dir)}});
+  $$('[data-screen]').forEach(function(b){b.onclick=function(){setScreen(b.dataset.screen)}});
+  document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)setScreen(g.dataset.go)});
+
+  // placeholder palette
+  var pal=[['#7a1d3a','#1c0b14'],['#3b4a7a','#0d1022'],['#8a5a3a','#1b100a'],['#2d6a6a','#08181a'],['#6b3a8a','#140a1c'],['#9a3a5a','#1d0a12'],['#4a5a8a','#0b1020'],['#7a6a2a','#181405'],['#2a5a8a','#08121c']];
+  var items=[['Moonlit','photo',24],['After dark','video','12:40'],['Silk','photo',31],['Rooftop','video','08:15'],['Velvet room','photo',18],['Golden hour','photo',27],['Late call','video','21:02'],['Sunday slow','photo',22],['Midnight swim','video','05:48']];
+  function tile(it,i,locked){var c=pal[i%pal.length];
+    return '<div class="tile'+(locked?' locked':'')+'" data-t="'+it[1]+'" style="--t1:'+c[0]+';--t2:'+c[1]+'">'
+      +(it[1]==='video'?'<div class="play"><i>▶</i></div>':'')
+      +(locked?'<div class="lock">Locked<br>18+</div>':'<div class="wm">MEMBER ID 48213</div>')
+      +'<div class="cap"><span>'+it[0]+'</span><span>'+(it[1]==='photo'?it[2]+' photos':it[2])+'</span></div></div>'}
+  $('#previewGrid').innerHTML=items.slice(0,6).map(function(it,i){return tile(it,i,true)}).join('');
+  $('#memGrid').innerHTML=items.map(function(it,i){return tile(it,i,false)}).join('');
+  $$('.filters button').forEach(function(b){b.onclick=function(){$$('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    $$('#memGrid .tile').forEach(function(t){t.hidden=!(b.dataset.f==='all'||t.dataset.t===b.dataset.f)})}});
+
+  // age gate
+  $('#gateGo').onclick=function(){
+    var d=+$('#dobD').value,m=+$('#dobM').value,y=+$('#dobY').value,err=$('#gateErr');
+    if(!d||!m||!y||y<1900||m>12||d>31){err.textContent='Enter a valid date of birth.';return}
+    var now=new Date(),age=now.getFullYear()-y;
+    if(now.getMonth()+1<m||(now.getMonth()+1===m&&now.getDate()<d))age--;
+    if(age<18){err.textContent='You must be 18 or older to enter. Please leave this site.';return}
+    if(!$('#gateChk').checked){err.textContent='Tick the box to confirm and accept the Terms.';return}
+    err.textContent='';setScreen('landing')};
+
+  // checkout
+  var pay=$('#pay');
+  $$('[data-plan]').forEach(function(b){b.onclick=function(){$('#payPlan').textContent=b.dataset.plan;if(pay.showModal)pay.showModal();else pay.setAttribute('open','')}});
+  $('#payX').onclick=function(){pay.close?pay.close():pay.removeAttribute('open')};
+  $('#payGo').onclick=function(){pay.close?pay.close():pay.removeAttribute('open');setScreen('members')};
+
+  var sd=store('sc-dir');setDir(sd==='rosa'||sd==='neon'?sd:'eclipse');
+})();
+</script>
+</html>

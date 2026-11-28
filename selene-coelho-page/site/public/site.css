@@ -35,3 +35,7 @@ h1,h2,h3{font-family:var(--fd);font-weight:600;line-height:1.05;margin:0;text-wr
 footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:var(--muted)}footer p{margin:0 0 8px;max-width:80ch}
 .pill{border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:3px 12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 :focus-visible{outline:2px solid var(--silver);outline-offset:2px}
+
+.legal{max-width:760px}.legal h2{font-size:clamp(30px,5vw,46px);margin-bottom:16px}.legal h3{font-size:22px;margin:26px 0 6px}.legal p,.legal li{color:var(--muted)}.legal b{color:var(--fg)}
+.ltabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.ltabs a{border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:13px;text-decoration:none;color:var(--muted)}.ltabs a[aria-current]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.draft{border:1px dashed var(--accent);border-radius:var(--r);padding:10px 14px;font-size:13px;color:var(--fg)!important}.upd{font-size:13px}

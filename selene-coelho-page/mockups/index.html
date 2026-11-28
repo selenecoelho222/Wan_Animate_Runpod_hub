@@ -1,25 +1,23 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="rating" content="adult"><meta name="RATING" content="RTA-5042-1996-1400-1577-RTA">
-<title>Selene Coelho Mockups</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="rating" content="RTA-5042-1996-1400-1577-RTA"><title>Selene Coelho Mockups</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Unbounded:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&family=Sora:wght@500;700&display=swap">
 <style>
-/* Layout: sticky mockup toolbar, then one of four screens (age gate, locked landing, unlock, members) restyled by three directions. */
+/* Layout: sticky mockup toolbar, then six screens (gate, landing, unlock, members, chat, legal) in two trust-first looks: Calm (light) and Dusk (dark). */
 :root{
-  --bg:#0b0b10; --bg2:#14141c; --fg:#ecebf2; --muted:#9a98a8; --accent:#a3213f; --accent-fg:#fff; --accent2:#cfd3e6; --line:#2a2a36;
-  --radius:4px; --fd:'Cormorant Garamond',Georgia,serif; --fb:'Inter',system-ui,sans-serif; --dw:600; --dtrack:0; --dcase:none;
-  --tool-bg:#000; --tool-fg:#ecebf2;
+  --bg:#f5f8fb; --bg2:#ffffff; --fg:#13203a; --muted:#56637a; --accent:#0d7a6f; --accent-fg:#fff; --accent-soft:#dff3ef; --ok:#13795b; --line:#dbe3ee; --warn:#9a5b00; --warn-bg:#fff4dc;
+  --me:#13203a; --me-fg:#fff; --them:#eaf0f7; --them-fg:#13203a;
+  --radius:14px; --fd:'Manrope',system-ui,sans-serif; --fb:'Inter',system-ui,sans-serif; --shadow:0 6px 24px rgba(19,32,58,.08);
+  --tool-bg:#000; --tool-fg:#eee;
 }
-:root[data-dir="rosa"]{
-  --bg:#fff4f1; --bg2:#ffe3dd; --fg:#2a1520; --muted:#7d5a64; --accent:#e5446d; --accent-fg:#fff; --accent2:#2a1520; --line:#f0c7c4;
-  --radius:22px; --fd:'Bricolage Grotesque',system-ui,sans-serif; --dw:800; --dtrack:-0.03em;
-}
-:root[data-dir="neon"]{
-  --bg:#0a0618; --bg2:#150c2e; --fg:#f4eeff; --muted:#a79bc9; --accent:#ff2e93; --accent-fg:#fff; --accent2:#30e3ff; --line:#2f1d5c;
-  --radius:0px; --fd:'Unbounded',system-ui,sans-serif; --dw:800; --dtrack:-0.02em; --dcase:uppercase;
+:root[data-dir="dusk"]{
+  --bg:#0e1424; --bg2:#172036; --fg:#eef1f8; --muted:#9aa7c2; --accent:#e5b95c; --accent-fg:#1b1405; --accent-soft:#2a2a2a; --ok:#6fd3a7; --line:#27324f; --warn:#f0c36a; --warn-bg:#2c2412;
+  --me:#e5b95c; --me-fg:#1b1405; --them:#1e2944; --them-fg:#eef1f8;
+  --fd:'Sora',system-ui,sans-serif; --shadow:0 8px 28px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--fb)}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .in{max-width:1100px;margin:0 auto}
@@ -30,217 +28,300 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tool b{font-weight:600;opacity:.6;margin-right:4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 .tool button{background:transparent;border:1px solid #444;border-radius:99px;padding:4px 12px;cursor:pointer;color:#ddd}
 .tool button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
-:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* shared site bits */
-h1,h2,h3{font-family:var(--fd);font-weight:var(--dw);letter-spacing:var(--dtrack);text-transform:var(--dcase);line-height:1.05;margin:0;text-wrap:balance}
-.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-fg);border:0;border-radius:var(--radius);padding:14px 26px;font-weight:600;cursor:pointer;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
-.btn:hover{filter:brightness(1.1)}
-.moon{width:var(--ms,120px);aspect-ratio:1;border-radius:50%;background:var(--accent2);box-shadow:inset calc(var(--ms,120px)*-.22) 0 0 0 var(--bg),0 0 60px color-mix(in srgb,var(--accent2) 35%,transparent);flex:none}
-:root[data-dir="rosa"] .moon{background:var(--accent);box-shadow:inset calc(var(--ms,120px)*-.22) 0 0 0 var(--bg),0 0 0 0 transparent}
-.badge18{display:inline-grid;place-items:center;border:2px solid var(--accent);color:var(--accent);border-radius:50%;width:2.4em;aspect-ratio:1;font-weight:800;font-size:15px}
+h1,h2,h3{font-family:var(--fd);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--accent-fg);border:1px solid var(--accent);border-radius:99px;padding:13px 24px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.sm{padding:8px 16px;font-size:14px}
+.btn:hover{filter:brightness(1.07)}
+.moon{width:var(--ms,44px);aspect-ratio:1;border-radius:50%;background:var(--accent);box-shadow:inset calc(var(--ms,44px)*-.2) 0 0 0 var(--bg2);flex:none}
+.badge18{display:inline-grid;place-items:center;border:2px solid var(--accent);color:var(--accent);border-radius:50%;width:2.4em;aspect-ratio:1;font-weight:800;font-size:13px}
+.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--bg2);border-radius:99px;padding:5px 12px;font-size:13px}
+.chip.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 section.screen{min-height:70vh}
+.sample{font-size:12px;color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:6px 10px;display:inline-block}
 
-/* AGE GATE */
-#gate{display:grid;place-items:center;padding-block:48px;background:radial-gradient(120% 80% at 50% 0,var(--bg2),var(--bg))}
-.gatebox{max-width:460px;width:100%;text-align:center;display:grid;gap:18px;justify-items:center}
-.gatebox h1{font-size:clamp(34px,7vw,52px)}
+/* gate */
+#gate{display:grid;place-items:center;padding-block:40px}
+.gatebox{max-width:480px;width:100%;padding:32px;text-align:center;display:grid;gap:16px;justify-items:center}
+.gatebox h1{font-size:clamp(30px,6vw,40px)}
 .gatebox p{margin:0;color:var(--muted)}
 .dob{display:grid;grid-template-columns:1fr 1.3fr 1.5fr;gap:8px;width:100%}
-.dob input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:12px;text-align:center}
+.dob input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
 .chk{display:flex;gap:10px;text-align:left;font-size:14px;color:var(--muted);align-items:flex-start}
 .chk input{margin-top:4px;accent-color:var(--accent)}
-.gatebox .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.err{color:#ff7a8a;font-size:14px;min-height:1.4em}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.err{color:#d6455d;font-size:14px;min-height:1.4em}
 .fine{font-size:12px}
+.assure{display:grid;gap:6px;text-align:left;font-size:14px;color:var(--muted);width:100%;border-top:1px solid var(--line);padding-top:14px}
+.assure span::before{content:"✓ ";color:var(--ok);font-weight:700}
 
-/* LANDING */
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:var(--dw);font-size:20px;text-transform:var(--dcase);letter-spacing:var(--dtrack)}
-.brand .moon{--ms:26px}
-.hero{display:grid;gap:36px;padding-block:48px 56px;align-items:center}
-.hero h1{font-size:clamp(44px,9vw,96px)}
-.hero p.lead{font-size:18px;color:var(--muted);max-width:46ch;margin:18px 0 26px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.hero .art{display:grid;place-items:center;position:relative}
-:root[data-dir="eclipse"] .hero{text-align:center;justify-items:center}
-:root[data-dir="eclipse"] .hero .cta{justify-content:center}
-:root[data-dir="eclipse"] .hero .art{order:-1}
-:root[data-dir="eclipse"] .hero .moon{--ms:160px}
-:root[data-dir="rosa"] .hero .moon{--ms:220px}
-@media(min-width:820px){
-  :root[data-dir="rosa"] .hero{grid-template-columns:1.2fr 1fr}
-  :root[data-dir="neon"] .hero{grid-template-columns:1.4fr 1fr}
-}
-:root[data-dir="neon"] .hero h1{font-size:clamp(34px,7.4vw,76px)}
-:root[data-dir="neon"] .hero .moon{--ms:200px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:inset -44px 0 0 0 var(--bg),0 0 80px rgba(255,46,147,.5)}
-:root[data-dir="neon"] .btn{box-shadow:4px 4px 0 var(--accent2)}
-.ticker{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding-block:10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.ticker span{display:inline-block;padding-right:2em;animation:tick 30s linear infinite}
-@keyframes tick{to{transform:translateX(-100%)}}
-@media(prefers-reduced-motion:reduce){.ticker span{animation:none}}
-.band{padding-block:56px}
-.band h2{font-size:clamp(28px,5vw,44px);margin-bottom:8px}
-.band .sub{color:var(--muted);margin:0 0 28px;max-width:56ch}
+/* nav + landing */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:800;font-size:19px}
+.brand .moon{--ms:28px}
+.hero{display:grid;gap:32px;padding-block:32px 48px;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:1.3fr 1fr}}
+.hero h1{font-size:clamp(36px,6vw,62px)}
+.lead{font-size:18px;color:var(--muted);max-width:50ch;margin:16px 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.profile{padding:22px;display:grid;gap:14px}
+.profile .top{display:flex;gap:14px;align-items:center}
+.profile .av{--ms:64px}
+.profile h3{font-size:22px}
+.profile ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.profile li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:8px}
+.trustbar{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));padding-block:20px}
+.trustbar div{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.trustbar b{display:block;color:var(--fg);font-size:15px}
+.trustbar i{font-style:normal;display:grid;place-items:center;width:36px;aspect-ratio:1;border-radius:50%;background:var(--accent-soft);color:var(--accent);flex:none;font-weight:800}
+.band{padding-block:48px}
+.band h2{font-size:clamp(26px,4.5vw,38px);margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 24px;max-width:60ch}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.tile{position:relative;aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,var(--t1,#555),var(--t2,#222));border:1px solid var(--line);min-width:0}
-.tile.locked::before{content:"";position:absolute;inset:0;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 35%,transparent)}
-.tile .lock{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:8px}
-.tile .cap{position:absolute;left:10px;right:10px;bottom:8px;font-size:12px;display:flex;justify-content:space-between;gap:6px;text-shadow:0 1px 6px #000;color:#fff}
+.tile{position:relative;aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,var(--t1,#5a6b8a),var(--t2,#1c2740));min-width:0}
+.tile.locked::before{content:"";position:absolute;inset:0;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(20,30,50,.25)}
+.tile .lock{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-align:center;color:#fff;font-weight:600}
+.tile .cap{position:absolute;left:10px;right:10px;bottom:8px;font-size:12px;display:flex;justify-content:space-between;gap:6px;color:#fff;text-shadow:0 1px 6px #000}
 .tile .play{position:absolute;inset:0;display:grid;place-items:center}
-.tile .play i{width:46px;aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.5);display:grid;place-items:center;color:#fff;font-style:normal}
-.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));counter-reset:s}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--bg2);counter-increment:s}
-.step::before{content:counter(s);font-family:var(--fd);font-weight:var(--dw);font-size:34px;color:var(--accent);display:block;margin-bottom:6px}
-.step h3{font-size:20px;margin-bottom:6px}
+.tile .play i{width:44px;aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.5);display:grid;place-items:center;color:#fff;font-style:normal}
+.wm{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:rgba(255,255,255,.3);transform:rotate(-24deg);pointer-events:none;letter-spacing:.2em}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+.step{padding:20px;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:30px;aspect-ratio:1;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-weight:800;margin-bottom:10px}
+.step h3{font-size:18px;margin-bottom:6px}
 .step p{margin:0;color:var(--muted);font-size:15px}
 .safe{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.safe div{padding:16px 18px;border-left:3px solid var(--accent);background:var(--bg2);border-radius:0 var(--radius) var(--radius) 0;font-size:15px}
-.safe b{display:block;margin-bottom:2px}
-footer{border-top:1px solid var(--line);padding-block:32px;font-size:13px;color:var(--muted)}
+.safe div{padding:18px;font-size:15px;color:var(--muted)}
+.safe b{display:block;color:var(--fg);margin-bottom:2px}
+details{border-bottom:1px solid var(--line);padding-block:14px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--muted);max-width:70ch}
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:var(--muted)}
 footer .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
 footer p{margin:0 0 8px;max-width:80ch}
+a.fl{cursor:pointer;text-decoration:underline}
 
-/* UNLOCK */
-.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:28px}
-.plan{border:1px solid var(--line);background:var(--bg2);border-radius:var(--radius);padding:26px;display:grid;gap:12px;align-content:start;min-width:0}
-.plan.pop{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.plan .price{font-family:var(--fd);font-weight:var(--dw);font-size:44px;letter-spacing:var(--dtrack)}
-.plan ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
-.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.secure{margin-top:22px;font-size:13px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
-.secure span{border:1px solid var(--line);border-radius:99px;padding:4px 12px}
-dialog{border:1px solid var(--line);background:var(--bg2);color:var(--fg);border-radius:var(--radius);max-width:420px;width:calc(100% - 32px);padding:26px}
-dialog::backdrop{background:rgba(0,0,0,.7)}
-dialog h3{font-size:24px;margin-bottom:8px}
-dialog p{color:var(--muted);margin:0 0 16px;font-size:15px}
+/* unlock */
+.unl{display:grid;gap:24px;padding-block:32px}
+@media(min-width:900px){.unl{grid-template-columns:1.6fr 1fr;align-items:start}}
+.plans{display:grid;gap:14px}
+.plan{padding:20px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;cursor:pointer;border:2px solid var(--line);background:var(--bg2);border-radius:var(--radius)}
+.plan[aria-checked="true"]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.plan .dot{width:20px;aspect-ratio:1;border-radius:50%;border:2px solid var(--line)}
+.plan[aria-checked="true"] .dot{border:6px solid var(--accent)}
+.plan b{font-size:17px;display:block}
+.plan span.d{color:var(--muted);font-size:14px}
+.plan .price{font-family:var(--fd);font-weight:800;font-size:26px}
+.plan .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.sum{padding:22px;display:grid;gap:12px;position:sticky;top:90px}
+.sum dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px}
+.sum dt{color:var(--muted)}.sum dd{margin:0;text-align:right}
+.sum .tot{border-top:1px solid var(--line);padding-top:10px;font-weight:800;font-size:18px}
+.guar{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.guar span::before{content:"✓ ";color:var(--ok);font-weight:700}
+dialog{border:1px solid var(--line);background:var(--bg2);color:var(--fg);border-radius:var(--radius);max-width:440px;width:calc(100% - 32px);padding:26px;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(5,10,25,.6)}
+dialog h3{font-size:22px;margin-bottom:8px}
+dialog p{color:var(--muted);margin:0 0 14px;font-size:15px}
+dialog textarea,dialog input[type=text]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:12px}
+.amts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.amts button{background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer}
+.amts button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.seg{display:flex;gap:8px;margin-bottom:12px}
+.seg button{flex:1;background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--fg)}
 
-/* MEMBERS */
-.mhead{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding-block:28px 8px}
-.pill{border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:3px 12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+/* members */
+.mhead{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding-block:20px 8px}
+.pill{border:1px solid var(--ok);color:var(--ok);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:600}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .filters button{background:transparent;border:1px solid var(--line);border-radius:99px;padding:6px 16px;cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.wm{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:rgba(255,255,255,.28);transform:rotate(-24deg);pointer-events:none;letter-spacing:.2em}
-.note{margin:36px 0 0;padding:14px 18px;border:1px dashed var(--line);border-radius:var(--radius);font-size:13px;color:var(--muted)}
-.legal{max-width:760px;margin:0 auto;padding-block:40px}.legal h2{font-size:clamp(30px,5vw,46px);margin-bottom:16px}.legal h3{font-size:22px;margin:26px 0 6px}.legal p,.legal li{color:var(--muted)}.legal b{color:var(--fg)}
-.ltabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.ltabs button{background:transparent;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:13px;cursor:pointer;color:var(--muted)}.ltabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.draft{border:1px dashed var(--accent);border-radius:var(--radius);padding:10px 14px;font-size:13px;color:var(--fg)!important}.upd{font-size:13px}
-a.fl{cursor:pointer}
+
+/* chat */
+.chat{display:grid;gap:18px;padding-block:20px 40px}
+@media(min-width:900px){.chat{grid-template-columns:1fr 320px;align-items:start}}
+.thread{display:grid;grid-template-rows:auto 1fr auto;height:min(78vh,720px);overflow:hidden}
+.th-head{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.th-head .moon{--ms:40px}
+.th-head b{display:block}
+.th-head small{color:var(--muted)}
+.msgs{overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:80%;padding:10px 14px;border-radius:16px;font-size:15px;overflow-wrap:anywhere}
+.m.them{align-self:flex-start;background:var(--them);color:var(--them-fg);border-bottom-left-radius:4px}
+.m.me{align-self:flex-end;background:var(--me);color:var(--me-fg);border-bottom-right-radius:4px}
+.m time{display:block;font-size:11px;opacity:.6;margin-top:2px}
+.sys{align-self:center;font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:4px 12px;border-radius:99px;text-align:center}
+.rq{align-self:stretch;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:10px}
+.rq h4{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.rq p{margin:0;font-size:14px;color:var(--muted)}
+.track{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
+.track span{border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.track span.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+.track span.done{color:var(--ok);border-color:var(--ok)}
+.rq .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.demo{font-size:12px;color:var(--muted);background:none;border:1px dashed var(--line);border-radius:99px;padding:4px 10px;cursor:pointer}
+.tip{align-self:center;background:var(--accent-soft);color:var(--fg);border-radius:99px;padding:6px 14px;font-size:14px}
+.composer{border-top:1px solid var(--line);padding:12px;display:grid;gap:10px}
+.composer .tools{display:flex;gap:8px;flex-wrap:wrap}
+.composer form{display:flex;gap:8px}
+.composer input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:11px 16px}
+.side{display:grid;gap:14px}
+.side .card{padding:18px;font-size:14px;color:var(--muted)}
+.side h3{font-size:16px;color:var(--fg);margin-bottom:8px}
+.side ol,.side ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.side b{color:var(--fg)}
+
+/* legal */
+.legal{max-width:760px;margin:0 auto;padding-block:32px}
+.legal h2{font-size:clamp(28px,5vw,42px);margin-bottom:16px}
+.legal h3{font-size:20px;margin:24px 0 6px}
+.legal p,.legal li{color:var(--muted)}.legal b{color:var(--fg)}
+.ltabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ltabs button{background:transparent;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:13px;cursor:pointer}
+.ltabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.draft{border:1px dashed var(--accent);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--fg)!important}.upd{font-size:13px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 
 <div class="tool"><div class="wrap"><div class="in">
-  <div class="grp" role="group" aria-label="Design direction"><b>Direction</b>
-    <button data-dir="eclipse" aria-pressed="true">A · Eclipse</button>
-    <button data-dir="rosa" aria-pressed="false">B · Rosa</button>
-    <button data-dir="neon" aria-pressed="false">C · Neon</button>
+  <div class="grp" role="group" aria-label="Design direction"><b>Look</b>
+    <button data-dir="calm" aria-pressed="true">A · Calm (light)</button>
+    <button data-dir="dusk" aria-pressed="false">B · Dusk (dark)</button>
   </div>
   <div class="grp" role="group" aria-label="Screen"><b>Screen</b>
     <button data-screen="gate" aria-pressed="true">1 Age gate</button>
-    <button data-screen="landing" aria-pressed="false">2 Locked page</button>
+    <button data-screen="landing" aria-pressed="false">2 Landing</button>
     <button data-screen="unlock" aria-pressed="false">3 Unlock</button>
     <button data-screen="members" aria-pressed="false">4 Members</button>
-    <button data-screen="legal" aria-pressed="false">5 Legal pages</button>
+    <button data-screen="chat" aria-pressed="false">5 Chat</button>
+    <button data-screen="legal" aria-pressed="false">6 Legal</button>
   </div>
 </div></div></div>
 
-<!-- 1 AGE GATE -->
+<!-- 1 GATE -->
 <section id="gate" class="screen wrap">
-  <div class="gatebox">
-    <div class="moon" style="--ms:72px"></div>
+  <div class="gatebox card">
+    <div class="moon" style="--ms:56px"></div>
     <span class="badge18">18+</span>
-    <h1>Adults only</h1>
-    <p>Selene Coelho's page contains explicit adult material. Enter your date of birth to continue. You must be at least 18 years old, or the legal age of majority where you live.</p>
-    <form id="gateForm" class="dob" novalidate aria-label="Date of birth">
-      <input id="dobD" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day">
-      <input id="dobM" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month">
-      <input id="dobY" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year">
-    </form>
+    <h1>This page is for adults</h1>
+    <p>Selene Coelho's private page has explicit adult content. Enter your date of birth to continue. You must be at least 18, or the legal age where you live.</p>
+    <div class="dob"><input id="dobD" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day"><input id="dobM" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month"><input id="dobY" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year"></div>
     <label class="chk"><input type="checkbox" id="gateChk"> I am an adult, I choose to view adult content, and it is legal where I live. I accept the Terms.</label>
     <div class="err" id="gateErr" role="alert"></div>
-    <div class="row">
-      <button class="btn" id="gateGo" type="button">Enter</button>
-      <a class="btn ghost" href="https://www.google.com" target="_blank" rel="noopener">Leave</a>
-    </div>
-    <p class="fine">Mockup note: a real launch needs verified age checks (ID or face estimation by a provider), not only a date field. See the safety panel on screen 2.</p>
+    <div class="row"><button class="btn" id="gateGo" type="button">Enter</button><a class="btn ghost" href="https://www.google.com" target="_blank" rel="noopener">Leave</a></div>
+    <div class="assure"><span>We do not keep your date of birth</span><span>No ad trackers, no selling your data</span><span>Nothing shows on your bank statement that names this site</span></div>
+    <p class="fine">Mockup note: the real site adds a verified age check by a provider.</p>
   </div>
 </section>
 
 <!-- 2 LANDING -->
 <section id="landing" class="screen" hidden>
   <div class="wrap"><div class="in">
-    <div class="nav">
-      <div class="brand"><span class="moon"></span>Selene Coelho</div>
-      <div style="display:flex;gap:10px;align-items:center"><span class="badge18" style="font-size:12px">18+</span><button class="btn" data-go="unlock">Unlock</button></div>
-    </div>
+    <div class="nav"><div class="brand"><span class="moon"></span>Selene Coelho</div><div class="row"><span class="badge18">18+</span><button class="btn sm" data-go="unlock">Unlock</button></div></div>
     <div class="hero">
       <div>
-        <div class="eyebrow">Private page · Adults only</div>
-        <h1 style="margin-top:12px">Selene<br>Coelho</h1>
-        <p class="lead">Photos and videos I don't post anywhere else. One small payment opens the whole page. No subscription trap, no tracking.</p>
-        <div class="cta"><button class="btn" data-go="unlock">Unlock the page · from €4.99</button><button class="btn ghost" data-go="members">See inside</button></div>
+        <div class="eyebrow">Official page · Adults only</div>
+        <h1 style="margin-top:12px">Selene's private page.<br>Real, verified, safe to pay.</h1>
+        <p class="lead">Photos and videos I don't share anywhere else. Pay once to get in, then message me in the chat. You see the price before you pay, nothing renews, and you can ask for help any time.</p>
+        <div class="cta"><button class="btn" data-go="unlock">See access options · from €4.99</button><button class="btn ghost" data-go="chat">Peek at the chat</button></div>
       </div>
-      <div class="art"><div class="moon"></div></div>
+      <div class="card profile">
+        <div class="top"><div class="moon av"></div><div><h3>Selene Coelho</h3><span class="chip ok">✓ Identity verified</span></div></div>
+        <ul><li>Content made by me, an adult, by choice</li><li>I reply in the chat myself</li><li>Paid requests are protected until I deliver</li><li>Help by email within 2 working days</li></ul>
+        <span class="sample">Sample copy. Final wording is yours.</span>
+      </div>
+    </div>
+    <div class="trustbar">
+      <div><i>🔒</i><span><b>Secure checkout</b>Card details go to the payment provider, never to this site.</span></div>
+      <div><i>🧾</i><span><b>Discreet billing</b>Your statement shows a neutral name.</span></div>
+      <div><i>⟲</i><span><b>No auto-renew</b>You pay once. We never charge you again by ourselves.</span></div>
+      <div><i>✉</i><span><b>Real support</b>A person answers. Refund help within 14 days.</span></div>
     </div>
   </div></div>
-  <div class="ticker"><span>New set every week · Private · Adults only · Pay once, no auto-renew · Discreet billing · New set every week · Private · Adults only · Pay once, no auto-renew · Discreet billing ·</span></div>
 
   <div class="wrap band"><div class="in">
-    <h2>A look behind the lock</h2>
-    <p class="sub">Previews stay blurred until you unlock. Placeholders below stand in for real covers.</p>
+    <h2>What's inside</h2>
+    <p class="sub">A look at the covers. They stay blurred until you unlock, so nothing explicit shows before you decide.</p>
     <div class="grid" id="previewGrid"></div>
   </div></div>
 
   <div class="wrap band" style="background:var(--bg2)"><div class="in">
     <h2>How it works</h2>
-    <p class="sub">Three steps, in this order.</p>
+    <p class="sub">Four steps. You choose each one.</p>
     <div class="steps">
-      <div class="step"><h3>Confirm you're an adult</h3><p>A quick age check before anything is shown or sold.</p></div>
-      <div class="step"><h3>Pick a pass</h3><p>Day, month or lifetime. Paid once, never renewed on its own.</p></div>
-      <div class="step"><h3>Walk right in</h3><p>The page unlocks on this device straight after payment.</p></div>
+      <div class="card step"><h3>Confirm you're an adult</h3><p>A quick age check protects everyone, including you.</p></div>
+      <div class="card step"><h3>Pick an access pass</h3><p>Day, 30 days or lifetime. You see the total before you pay.</p></div>
+      <div class="card step"><h3>Come in and look around</h3><p>Photos and videos open at once on your device.</p></div>
+      <div class="card step"><h3>Chat with me</h3><p>Say hi, send a tip, or ask for something personal. I decide my price and what I make.</p></div>
     </div>
   </div></div>
 
   <div class="wrap band"><div class="in">
-    <h2>Safety and compliance</h2>
-    <p class="sub">What the real site must have before launch. The mockup shows where each one lives.</p>
+    <h2>How we protect you</h2>
+    <p class="sub">The things that make it safe to pay here.</p>
     <div class="safe">
-      <div><b>Verified age check</b>Third-party ID or face-estimate check before payment. Required in the UK, EU member states and many US states.</div>
-      <div><b>Only adults, only consenting</b>Every person shown is an adult who consented. Keep ID and consent records on file (2257-style).</div>
-      <div><b>Protected media</b>Signed, expiring links, no right-click download, visible watermark with the member's ID.</div>
-      <div><b>Private billing</b>Neutral name on bank statements. No card data touches this site; the payment provider holds it.</div>
-      <div><b>Search engines kept out</b><code>noindex</code>, RTA label header, parental-control friendly.</div>
-      <div><b>Takedown and report</b>Report button on every item, DMCA contact, content-removal page, cookie-free analytics.</div>
+      <div class="card"><b>Your money is protected</b>Personal requests are held by the payment provider until I deliver. If I don't deliver in 7 days, you get it back.</div>
+      <div class="card"><b>Your privacy comes first</b>No ad trackers. Your chat is private. We keep only what we need, and you can ask us to delete it.</div>
+      <div class="card"><b>Clear prices, no tricks</b>No hidden fees and no free trial that turns into a charge.</div>
+      <div class="card"><b>Only adults, only consent</b>Everyone shown is an adult who agreed. ID and consent records are kept on file.</div>
+      <div class="card"><b>Safe chat</b>Report any message in one tap. Abusive or illegal requests are blocked.</div>
+      <div class="card"><b>A person to talk to</b>Email support is real and answers within 2 working days.</div>
     </div>
+    <span class="sample" style="margin-top:14px">Refund and 7-day delivery terms are proposed. They depend on the payment provider we pick.</span>
+  </div></div>
+
+  <div class="wrap band" style="background:var(--bg2)"><div class="in" style="max-width:780px">
+    <h2 style="margin-bottom:14px">Questions people ask first</h2>
+    <details open><summary>Will this show on my bank statement?</summary><p>Only a neutral company name. It will not say Selene or mention adult content.</p></details>
+    <details><summary>Is my card safe?</summary><p>You enter card details on the payment provider's secure page. This site never sees or stores them.</p></details>
+    <details><summary>Will I be charged again?</summary><p>No. Passes do not renew. If you want more time later, you buy a new pass yourself.</p></details>
+    <details><summary>What if a personal request isn't delivered?</summary><p>The money stays with the payment provider until delivery. If I don't deliver within 7 days, you are refunded automatically.</p></details>
+    <details><summary>Who can read my chat?</summary><p>Only you and me. A moderator sees a message only if someone reports it.</p></details>
+    <details><summary>Are tips refundable?</summary><p>Tips are gifts and are not refundable, so you only tip when you want to.</p></details>
   </div></div>
 
   <footer class="wrap"><div class="in">
     <div class="links" id="footLinks"></div>
-    <p>All performers are 18 or older. This site contains sexually explicit material intended for adults only. Labelled RTA.</p>
-    <p>© 2026 Selene Coelho. All rights reserved.</p>
+    <p>All performers are 18 or older. Sexually explicit material for adults only. Labelled RTA.</p>
+    <p>© 2026 Selene Coelho</p>
   </div></footer>
 </section>
 
 <!-- 3 UNLOCK -->
 <section id="unlock" class="screen wrap" hidden>
-  <div class="in band">
-    <div class="eyebrow">Step 2 of 3</div>
-    <h2 style="margin-top:8px;font-size:clamp(34px,6vw,60px)">Unlock Selene's page</h2>
-    <p class="sub">Choose how long you want access. You pay once. Nothing renews.</p>
-    <div class="plans">
-      <div class="plan"><span class="tag">Try it</span><h3>Day pass</h3><div class="price">€4.99</div><ul><li>24 hours of access</li><li>All photo sets</li><li>Streaming only</li></ul><button class="btn ghost" data-plan="Day pass · €4.99">Choose</button></div>
-      <div class="plan pop"><span class="tag">Most chosen</span><h3>30 days</h3><div class="price">€9.99</div><ul><li>30 days of access</li><li>Photos and videos</li><li>New sets as they land</li></ul><button class="btn" data-plan="30 days · €9.99">Choose</button></div>
-      <div class="plan"><span class="tag">Keep it</span><h3>Lifetime</h3><div class="price">€29</div><ul><li>Access with no end date</li><li>Everything, plus future sets</li><li>Priority requests</li></ul><button class="btn ghost" data-plan="Lifetime · €29">Choose</button></div>
+  <div class="in">
+    <div class="nav"><div class="brand"><span class="moon"></span>Selene Coelho</div><button class="btn ghost sm" data-go="landing">Back</button></div>
+    <div class="unl">
+      <div>
+        <div class="eyebrow">Step 2 of 3</div>
+        <h2 style="font-size:clamp(28px,5vw,44px);margin:8px 0 6px">Choose your access</h2>
+        <p class="sub">You pay once. You can see the total on the right before anything is charged.</p>
+        <div class="plans" role="radiogroup" aria-label="Access pass">
+          <div class="plan" role="radio" aria-checked="false" tabindex="0" data-k="day" data-n="Day pass" data-p="4.99"><span class="dot"></span><span><b>Day pass</b><span class="d">24 hours of access. A cheap way to look around.</span></span><span class="price">€4.99</span></div>
+          <div class="plan" role="radio" aria-checked="true" tabindex="0" data-k="month" data-n="30-day pass" data-p="9.99"><span class="dot"></span><span><span class="tag">Most chosen</span><b>30-day pass</b><span class="d">30 days of photos, videos and chat.</span></span><span class="price">€9.99</span></div>
+          <div class="plan" role="radio" aria-checked="false" tabindex="0" data-k="life" data-n="Lifetime pass" data-p="29.00"><span class="dot"></span><span><b>Lifetime pass</b><span class="d">No end date. Includes all future sets.</span></span><span class="price">€29</span></div>
+        </div>
+        <p class="fine" style="color:var(--muted);margin-top:14px">Every pass includes all photo sets, all videos and the chat with Selene. Personal requests and tips are separate and always optional.</p>
+      </div>
+      <aside class="card sum" aria-label="Order summary">
+        <h3>Your order</h3>
+        <dl><dt id="sumN">30-day pass</dt><dd id="sumP">€9.99</dd><dt>Renews automatically</dt><dd>Never</dd><dt>Appears on statement as</dt><dd>NEUTRAL*NAME</dd><dt class="tot">Total today</dt><dd class="tot" id="sumT">€9.99</dd></dl>
+        <button class="btn" id="payOpen">Continue to secure payment</button>
+        <div class="guar"><span>Card details stay with the payment provider</span><span>Pay once, no renewal</span><span>Email support, refund help within 14 days</span></div>
+        <span class="sample">Prices are examples.</span>
+      </aside>
     </div>
-    <div class="secure"><span>Discreet billing</span><span>No auto-renew</span><span>Card data held by the payment provider</span><span>Prices are placeholders</span></div>
   </div>
   <dialog id="pay">
-    <h3>Checkout</h3>
+    <h3>Secure payment</h3>
     <p id="payPlan"></p>
-    <p>Payment provider goes here. We pick it later (card, crypto or a high-risk-friendly processor). This button only simulates a successful payment.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="payGo">Simulate payment</button><button class="btn ghost" id="payX">Cancel</button></div>
+    <p>The payment provider's secure form opens here. We choose the provider later. This button only pretends the payment worked.</p>
+    <div class="row" style="justify-content:flex-start"><button class="btn" id="payGo">Simulate payment</button><button class="btn ghost" id="payX">Cancel</button></div>
   </dialog>
 </section>
 
@@ -249,65 +330,137 @@ a.fl{cursor:pointer}
   <div class="in">
     <div class="mhead">
       <div class="brand"><span class="moon"></span>Selene Coelho</div>
-      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="pill">Unlocked · 30 days left</span><button class="btn ghost" data-go="landing">Log out</button></div>
+      <div class="row"><span class="pill">Unlocked · 30 days left</span><button class="btn sm" data-go="chat">Open chat</button><button class="btn ghost sm" data-go="landing">Log out</button></div>
     </div>
-    <h2 style="font-size:clamp(30px,5vw,48px)">Welcome in</h2>
-    <p class="sub" style="color:var(--muted);margin:6px 0 0">Newest first. Every item carries a watermark with your member ID.</p>
-    <div class="filters" role="group" aria-label="Filter"><button data-f="all" aria-pressed="true">All</button><button data-f="photo" aria-pressed="false">Photos</button><button data-f="video" aria-pressed="false">Videos</button></div>
+    <h2 style="font-size:clamp(28px,5vw,42px)">Welcome in</h2>
+    <p class="sub" style="margin:6px 0 0">Newest first. Each item shows your member ID so leaks can be traced.</p>
+    <div class="filters" role="group" aria-label="Filter"><button data-f="all" aria-pressed="true">All</button><button data-f="photo" aria-pressed="false">Photos</button><button data-f="video" aria-pressed="false">Videos</button><button data-f="custom" aria-pressed="false">Made for you</button></div>
     <div class="grid" id="memGrid"></div>
-    <div class="note">Placeholders only. Real covers, sets and videos come from you. Media will be served through expiring links so files can't be shared by URL.</div>
+    <p class="sample" style="margin-top:28px">Placeholders only. Items from your personal requests appear under "Made for you".</p>
   </div>
 </section>
 
-<section id="legal" class="screen wrap" hidden><div class="in"><div class="nav"><div class="brand"><span class="moon"></span>Selene Coelho</div><button class="btn ghost" data-go="landing">Back</button></div><div class="legal"><h2 id="lTitle"></h2><div class="ltabs" id="lTabs" role="group" aria-label="Legal pages"></div><div id="lBody"></div></div></div></section>
+<!-- 5 CHAT -->
+<section id="chat" class="screen wrap" hidden>
+  <div class="in">
+    <div class="nav"><div class="brand"><span class="moon"></span>Selene Coelho</div><div class="row"><span class="pill">Unlocked</span><button class="btn ghost sm" data-go="members">Back to gallery</button></div></div>
+    <div class="chat">
+      <div class="card thread">
+        <div class="th-head"><div class="moon"></div><div><b>Selene <span class="chip ok" style="padding:1px 8px;font-size:12px">✓ Verified</span></b><small>Usually replies within a day</small></div><button class="btn ghost sm" style="margin-left:auto" id="reportBtn">Report</button></div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="composer">
+          <div class="tools"><button class="btn ghost sm" id="tipOpen">♡ Send a tip</button><button class="btn ghost sm" id="reqOpen">✦ Ask for something personal</button></div>
+          <form id="sendForm"><input id="msgIn" type="text" placeholder="Write a message" aria-label="Message" autocomplete="off"><button class="btn sm">Send</button></form>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="card"><h3>How personal requests work</h3><ol><li><b>You ask.</b> Describe what you'd like.</li><li><b>Selene quotes a price</b> or says no. She decides what she makes.</li><li><b>You pay.</b> The money is held, not sent yet.</li><li><b>She delivers.</b> It appears under "Made for you" and the money is released.</li></ol></div>
+        <div class="card"><h3>Your protection</h3><ul><li>No delivery in 7 days means an automatic refund</li><li>Tips are gifts and are not refundable</li><li>You are never charged without tapping Pay</li></ul></div>
+        <div class="card"><h3>Chat rules</h3><ul><li>Be kind. No pressure, no threats</li><li>Selene can say no to anything</li><li>No content with anyone under 18, ever</li><li>Don't share phone numbers or addresses</li><li>Report a message in one tap. Moderators then see it</li></ul></div>
+        <span class="sample">Messages here are sample text, not real.</span>
+      </aside>
+    </div>
+  </div>
+  <dialog id="tipD">
+    <h3>Send a tip</h3>
+    <p>A tip is a gift to say thanks. It is optional and not refundable.</p>
+    <div class="amts" id="amts"><button aria-pressed="false">€5</button><button aria-pressed="true">€10</button><button aria-pressed="false">€20</button><button aria-pressed="false">€50</button></div>
+    <input type="text" id="tipNote" placeholder="Add a note (optional)" aria-label="Note">
+    <div class="row" style="justify-content:flex-start"><button class="btn" id="tipGo">Send tip</button><button class="btn ghost" id="tipX">Cancel</button></div>
+  </dialog>
+  <dialog id="reqD">
+    <h3>Ask for something personal</h3>
+    <p>Tell Selene what you'd like. She may quote a price, change the idea, or say no. You pay only if you accept her price.</p>
+    <div class="seg" id="seg"><button aria-pressed="true">Photos</button><button aria-pressed="false">Video</button></div>
+    <textarea id="reqText" rows="4" placeholder="Describe your idea" aria-label="Your idea"></textarea>
+    <div class="row" style="justify-content:flex-start"><button class="btn" id="reqGo">Send request</button><button class="btn ghost" id="reqX">Cancel</button></div>
+  </dialog>
+  <dialog id="repD">
+    <h3>Report this chat</h3>
+    <p>A moderator will read it. Use this for threats, pressure, anyone who may be under 18, or anything illegal. Mockup: nothing is sent.</p>
+    <div class="row" style="justify-content:flex-start"><button class="btn" id="repGo">Send report</button><button class="btn ghost" id="repX">Cancel</button></div>
+  </dialog>
+</section>
+
+<!-- 6 LEGAL -->
+<section id="legal" class="screen wrap" hidden><div class="in"><div class="nav"><div class="brand"><span class="moon"></span>Selene Coelho</div><button class="btn ghost sm" data-go="landing">Back</button></div><div class="legal"><h2 id="lTitle"></h2><div class="ltabs" id="lTabs" role="group" aria-label="Legal pages"></div><div id="lBody"></div></div></div></section>
 
 <script>
 (function(){
   var LEGAL={"order":["terms","privacy","dmca","records","report","contact"],"pages":{"terms":{"nav":"Terms","title":"Terms of Use","body":"\u003cp class=\"draft\">Draft template. Not legal advice. Fill in the bracketed details and have it reviewed by a lawyer who knows adult-content law in your country before launch.\u003c/p>\n\u003cp class=\"upd\">Last updated: [DATE]\u003c/p>\n\u003ch3>1. Who we are\u003c/h3>\u003cp>This site is run by [OPERATOR NAME] (\"we\", \"us\"), address [ADDRESS]. \"Selene Coelho\" is the name of the creator whose content is shown here.\u003c/p>\n\u003ch3>2. Adults only\u003c/h3>\u003cp>You may enter only if you are at least 18 years old, or the age of majority where you live, whichever is higher. This site contains sexually explicit material. By entering you confirm that you are an adult, that you choose to view it, and that viewing it is legal where you are. We may ask you to prove your age at any time and may block access if you cannot.\u003c/p>\n\u003ch3>3. Access passes\u003c/h3>\u003cp>You pay once for a pass (day, 30 days or lifetime, as listed at checkout). Passes do not renew automatically. A pass is personal to you and works on the device where you unlock it, plus any other device we allow. Prices are shown before you pay and include taxes where required.\u003c/p>\n\u003ch3>4. Refunds\u003c/h3>\u003cp>Because content is available immediately, passes are not refundable once unlocked, except where the law gives you a right to a refund or if the site fails to work as described. Contact us within [14] days if something went wrong.\u003c/p>\n\u003ch3>5. What you may not do\u003c/h3>\u003cul>\u003cli>Download, copy, record, screenshot, re-upload, sell or share any content.\u003c/li>\u003cli>Share your pass or log in details.\u003c/li>\u003cli>Remove or hide the watermark with your member ID.\u003c/li>\u003cli>Scrape the site or use bots.\u003c/li>\u003cli>Let anyone under 18 see the site.\u003c/li>\u003c/ul>\u003cp>Each item is watermarked with a member ID so leaks can be traced. If we find a leak we may cancel the pass without refund and take legal action.\u003c/p>\n\u003ch3>6. Ownership\u003c/h3>\u003cp>All content belongs to the creator or is used with permission. You get a private, non-transferable right to view it while your pass is valid.\u003c/p>\n\u003ch3>7. Ending access\u003c/h3>\u003cp>We may end a pass without refund if you break these terms. You may stop using the site at any time.\u003c/p>\n\u003ch3>8. Liability\u003c/h3>\u003cp>The site is provided \"as is\". To the extent the law allows, we are not liable for indirect loss. Nothing here limits rights you have by law as a consumer.\u003c/p>\n\u003ch3>9. Law and disputes\u003c/h3>\u003cp>These terms follow the law of [JURISDICTION]. Courts of [JURISDICTION] decide disputes, unless mandatory consumer law says otherwise.\u003c/p>"},"privacy":{"nav":"Privacy","title":"Privacy and Cookies","body":"\u003cp class=\"draft\">Draft template. Not legal advice. Fill in the bracketed details and have it reviewed by a lawyer who knows adult-content law in your country before launch.\u003c/p>\n\u003cp class=\"upd\">Last updated: [DATE]\u003c/p>\n\u003ch3>What we collect\u003c/h3>\u003cul>\u003cli>\u003cb>Age gate:\u003c/b> a signed cookie saying you confirmed your age. We do not store the date of birth you type.\u003c/li>\u003cli>\u003cb>Pass:\u003c/b> a signed cookie with your pass expiry and member ID.\u003c/li>\u003cli>\u003cb>Age verification:\u003c/b> [PROVIDER] checks your ID or face estimate. We receive only a yes or no result, not your ID.\u003c/li>\u003cli>\u003cb>Payment:\u003c/b> [PAYMENT PROVIDER] handles your card or payment details. We never see them. We keep the order, plan and amount.\u003c/li>\u003cli>\u003cb>Server logs:\u003c/b> IP address and request time, kept for [30] days to prevent fraud and leaks.\u003c/li>\u003c/ul>\n\u003ch3>What we do not do\u003c/h3>\u003cp>No advertising trackers, no third-party analytics, no selling of data. Bank statements show a neutral name: [BILLING DESCRIPTOR].\u003c/p>\n\u003ch3>Cookies\u003c/h3>\u003cp>Only the strictly necessary cookies above. They are HttpOnly and expire with your age confirmation (24 hours) or your pass.\u003c/p>\n\u003ch3>Your rights\u003c/h3>\u003cp>If you live in the EU, UK or similar, you can ask to see, correct, export or delete your data, and complain to your data authority. Write to [EMAIL]. We reply within 30 days.\u003c/p>\n\u003ch3>Who processes your data\u003c/h3>\u003cp>[OPERATOR NAME] is the controller. Processors: [HOSTING PROVIDER], [PAYMENT PROVIDER], [AGE VERIFICATION PROVIDER].\u003c/p>"},"dmca":{"nav":"DMCA and takedown","title":"DMCA and Takedown Policy","body":"\u003cp class=\"draft\">Draft template. Not legal advice. Fill in the bracketed details and have it reviewed by a lawyer who knows adult-content law in your country before launch.\u003c/p>\n\u003ch3>Copyright notices\u003c/h3>\u003cp>If you own a copyright that you believe is used here without permission, send our designated agent: your name and contact details, a description of the work, the exact URL, a statement that you act in good faith, a statement under penalty of perjury that the notice is accurate and that you are the owner or authorised, and your signature.\u003c/p>\n\u003cp>Designated agent: [AGENT NAME], [ADDRESS], [EMAIL].\u003c/p>\n\u003ch3>Counter-notice\u003c/h3>\u003cp>If you think content was removed by mistake, send a counter-notice with the same details and your consent to the local court. We will restore the content as the law requires.\u003c/p>\n\u003ch3>Repeat infringers\u003c/h3>\u003cp>We close the accounts of people who repeatedly infringe.\u003c/p>\n\u003ch3>Intimate images shared without consent\u003c/h3>\u003cp>If an intimate image or video of you appears here without your consent, write to [EMAIL] with the URL. We remove it as fast as we can, within 24 hours, and you do not need to prove copyright. The same goes for any content showing a person under 18: we remove it at once and report it to the authorities.\u003c/p>"},"records":{"nav":"Record-keeping statement","title":"Record-keeping Statement","body":"\u003cp class=\"draft\">Draft template. Not legal advice. Fill in the bracketed details and have it reviewed by a lawyer who knows adult-content law in your country before launch.\u003c/p>\n\u003cp>Every person shown on this site was at least 18 years old when the content was made. Before publishing, we check a government-issued photo ID for each performer and keep a copy together with a signed consent and release.\u003c/p>\n\u003cp>These records are held by the custodian of records: [CUSTODIAN NAME], [PHYSICAL ADDRESS, NOT A P.O. BOX], and are available for inspection as the law requires (for example 18 U.S.C. §2257 and 28 C.F.R. Part 75 where they apply).\u003c/p>\n\u003cp>This statement applies to all content on the site. Content made by third parties is not published here.\u003c/p>"},"report":{"nav":"Report content","title":"Report Content","body":"\u003cp class=\"draft\">Draft template. Not legal advice. Fill in the bracketed details and have it reviewed by a lawyer who knows adult-content law in your country before launch.\u003c/p>\n\u003cp>Tell us right away if you see something that should not be here. Write to \u003cb>[EMAIL]\u003c/b> with the link and a short note. Choose a subject line:\u003c/p>\n\u003cul>\u003cli>\u003cb>\"Underage\"\u003c/b>: anyone who looks or may be under 18. Removed immediately and reported.\u003c/li>\u003cli>\u003cb>\"No consent\"\u003c/b>: you are in a video or picture and did not agree. Removed within 24 hours.\u003c/li>\u003cli>\u003cb>\"Copyright\"\u003c/b>: see the DMCA page.\u003c/li>\u003cli>\u003cb>\"Other\"\u003c/b>: anything else that worries you.\u003c/li>\u003c/ul>\n\u003cp>In an emergency or if a child is at risk, contact your local police. In the EU you can also use the national hotline at inhope.org.\u003c/p>"},"contact":{"nav":"Contact","title":"Contact","body":"\u003cp class=\"draft\">Draft template. Not legal advice. Fill in the bracketed details and have it reviewed by a lawyer who knows adult-content law in your country before launch.\u003c/p>\n\u003cp>Support, billing, privacy and takedown requests: \u003cb>[EMAIL]\u003c/b>. We answer within [2] working days. For takedown requests we answer within 24 hours.\u003c/p>\n\u003cp>Operator: [OPERATOR NAME], [ADDRESS], [COUNTRY].\u003c/p>"}}};
-  var root=document.documentElement, $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  var root=document.documentElement,$=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return[].slice.call((c||document).querySelectorAll(s))};
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
-  function setDir(d){root.setAttribute('data-dir',d);$$('[data-dir]',$('.tool')).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.dir===d)});store('sc-dir',d)}
-  function setScreen(s){$$('section.screen').forEach(function(x){x.hidden=x.id!==s});$$('[data-screen]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.screen===s)});window.scrollTo(0,0)}
+  function open(d){if(d.showModal)d.showModal();else d.setAttribute('open','')}
+  function close(d){if(d.close)d.close();else d.removeAttribute('open')}
+  function setDir(d){root.setAttribute('data-dir',d);$$('[data-dir]',$('.tool')).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.dir===d)});store('sc2-dir',d)}
+  function setScreen(s){$$('section.screen').forEach(function(x){x.hidden=x.id!==s});$$('[data-screen]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.screen===s)});window.scrollTo(0,0);if(s==='chat'){var m=$('#msgs');m.scrollTop=m.scrollHeight}}
   $$('[data-dir]',$('.tool')).forEach(function(b){b.onclick=function(){setDir(b.dataset.dir)}});
-  $$('[data-screen]').forEach(function(b){b.onclick=function(){setScreen(b.dataset.screen)}});
-  document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)setScreen(g.dataset.go)});
+  $$('[data-screen]').forEach(function(b){b.onclick=function(){if(b.dataset.screen==='legal')showLegal('terms');else setScreen(b.dataset.screen)}});
+  document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)setScreen(g.dataset.go);var l=e.target.closest('[data-legal]');if(l)showLegal(l.dataset.legal)});
 
   function showLegal(k){var p=LEGAL.pages[k];$('#lTitle').textContent=p.title;$('#lBody').innerHTML=p.body;
     $('#lTabs').innerHTML=LEGAL.order.map(function(x){return '<button data-legal="'+x+'" aria-pressed="'+(x===k)+'">'+LEGAL.pages[x].nav+'</button>'}).join('');setScreen('legal')}
   $('#footLinks').innerHTML=LEGAL.order.map(function(x){return '<a class="fl" data-legal="'+x+'" tabindex="0" role="link">'+LEGAL.pages[x].nav+'</a>'}).join('');
-  document.addEventListener('click',function(e){var l=e.target.closest('[data-legal]');if(l)showLegal(l.dataset.legal)});
-  $$('[data-screen="legal"]').forEach(function(b){b.onclick=function(){showLegal('terms')}});
 
-  // placeholder palette
-  var pal=[['#7a1d3a','#1c0b14'],['#3b4a7a','#0d1022'],['#8a5a3a','#1b100a'],['#2d6a6a','#08181a'],['#6b3a8a','#140a1c'],['#9a3a5a','#1d0a12'],['#4a5a8a','#0b1020'],['#7a6a2a','#181405'],['#2a5a8a','#08121c']];
-  var items=[['Moonlit','photo',24],['After dark','video','12:40'],['Silk','photo',31],['Rooftop','video','08:15'],['Velvet room','photo',18],['Golden hour','photo',27],['Late call','video','21:02'],['Sunday slow','photo',22],['Midnight swim','video','05:48']];
-  function tile(it,i,locked){var c=pal[i%pal.length];
-    return '<div class="tile'+(locked?' locked':'')+'" data-t="'+it[1]+'" style="--t1:'+c[0]+';--t2:'+c[1]+'">'
-      +(it[1]==='video'?'<div class="play"><i>▶</i></div>':'')
-      +(locked?'<div class="lock">Locked<br>18+</div>':'<div class="wm">MEMBER ID 48213</div>')
-      +'<div class="cap"><span>'+it[0]+'</span><span>'+(it[1]==='photo'?it[2]+' photos':it[2])+'</span></div></div>'}
+  // tiles
+  var pal=[['#6a7fb0','#1d2a4a'],['#4f8f8a','#10302f'],['#b08a6a','#3a2416'],['#8a6ab0','#2a1a40'],['#b06a86','#40182a'],['#6a9ab0','#12303f'],['#a8a05a','#35310f'],['#5a78b0','#16264a'],['#b0746a','#40201a']];
+  var items=[['Moonlit','photo','24 photos'],['After dark','video','12:40'],['Silk','photo','31 photos'],['Rooftop','video','08:15'],['Velvet room','photo','18 photos'],['Golden hour','photo','27 photos'],['For you · Mar','custom','Video 03:12'],['Sunday slow','photo','22 photos'],['Midnight swim','video','05:48']];
+  function tile(it,i,locked){var c=pal[i%pal.length];return '<div class="tile'+(locked?' locked':'')+'" data-t="'+it[1]+'" style="--t1:'+c[0]+';--t2:'+c[1]+'">'+(it[1]!=='photo'?'<div class="play"><i>▶</i></div>':'')+(locked?'<div class="lock">Unlock to view<br>18+</div>':'<div class="wm">MEMBER 48213</div>')+'<div class="cap"><span>'+it[0]+'</span><span>'+it[2]+'</span></div></div>'}
   $('#previewGrid').innerHTML=items.slice(0,6).map(function(it,i){return tile(it,i,true)}).join('');
   $('#memGrid').innerHTML=items.map(function(it,i){return tile(it,i,false)}).join('');
-  $$('.filters button').forEach(function(b){b.onclick=function(){$$('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-    $$('#memGrid .tile').forEach(function(t){t.hidden=!(b.dataset.f==='all'||t.dataset.t===b.dataset.f)})}});
+  $$('.filters button').forEach(function(b){b.onclick=function(){$$('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$$('#memGrid .tile').forEach(function(t){t.hidden=!(b.dataset.f==='all'||t.dataset.t===b.dataset.f)})}});
 
-  // age gate
-  $('#gateGo').onclick=function(){
-    var d=+$('#dobD').value,m=+$('#dobM').value,y=+$('#dobY').value,err=$('#gateErr');
+  // gate
+  $('#gateGo').onclick=function(){var d=+$('#dobD').value,m=+$('#dobM').value,y=+$('#dobY').value,err=$('#gateErr');
     if(!d||!m||!y||y<1900||m>12||d>31){err.textContent='Enter a valid date of birth.';return}
-    var now=new Date(),age=now.getFullYear()-y;
-    if(now.getMonth()+1<m||(now.getMonth()+1===m&&now.getDate()<d))age--;
-    if(age<18){err.textContent='You must be 18 or older to enter. Please leave this site.';return}
+    var n=new Date(),a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<d))a--;
+    if(a<18){err.textContent='You must be 18 or older to enter. Please leave this site.';return}
     if(!$('#gateChk').checked){err.textContent='Tick the box to confirm and accept the Terms.';return}
     err.textContent='';setScreen('landing')};
 
-  // checkout
-  var pay=$('#pay');
-  $$('[data-plan]').forEach(function(b){b.onclick=function(){$('#payPlan').textContent=b.dataset.plan;if(pay.showModal)pay.showModal();else pay.setAttribute('open','')}});
-  $('#payX').onclick=function(){pay.close?pay.close():pay.removeAttribute('open')};
-  $('#payGo').onclick=function(){pay.close?pay.close():pay.removeAttribute('open');setScreen('members')};
+  // plans + pay
+  var cur={n:'30-day pass',p:'9.99'};
+  function pickPlan(el){$$('.plan').forEach(function(x){x.setAttribute('aria-checked',x===el)});cur={n:el.dataset.n,p:el.dataset.p};$('#sumN').textContent=cur.n;$('#sumP').textContent='€'+cur.p;$('#sumT').textContent='€'+cur.p}
+  $$('.plan').forEach(function(el){el.onclick=function(){pickPlan(el)};el.onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();pickPlan(el)}}});
+  $('#payOpen').onclick=function(){$('#payPlan').textContent=cur.n+' · €'+cur.p+' · pay once, no renewal';open($('#pay'))};
+  $('#payX').onclick=function(){close($('#pay'))};
+  $('#payGo').onclick=function(){close($('#pay'));setScreen('members')};
 
-  var sd=store('sc-dir');setDir(sd==='rosa'||sd==='neon'?sd:'eclipse');
+  // chat
+  var msgs=$('#msgs'),rid=0,reqs={};
+  function now(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+  function add(html,cls){var d=document.createElement('div');d.className=cls;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+  function bubble(t,who){add(esc(t)+'<time>'+now()+'</time>','m '+who)}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  add('Today','sys');
+  bubble('Hi, welcome! Thank you for being here. Ask me anything.','them');
+  bubble('Hello Selene, the page is beautiful.','me');
+  bubble('That means a lot. If you ever want something made just for you, tap "Ask for something personal". I will tell you the price before you pay anything.','them');
+  $('#sendForm').onsubmit=function(e){e.preventDefault();var v=$('#msgIn').value.trim();if(!v)return;bubble(v,'me');$('#msgIn').value=''};
+
+  $('#tipOpen').onclick=function(){open($('#tipD'))};$('#tipX').onclick=function(){close($('#tipD'))};
+  $$('#amts button').forEach(function(b){b.onclick=function(){$$('#amts button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+  $('#tipGo').onclick=function(){var a=$('#amts [aria-pressed="true"]').textContent;close($('#tipD'));add('♡ You sent a '+a+' tip. Thank you!','tip');var n=$('#tipNote').value.trim();if(n)bubble(n,'me');$('#tipNote').value='';setTimeout(function(){bubble('You are so sweet, thank you!','them')},600)};
+
+  $('#reqOpen').onclick=function(){open($('#reqD'))};$('#reqX').onclick=function(){close($('#reqD'))};
+  $$('#seg button').forEach(function(b){b.onclick=function(){$$('#seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+  var STAGES=['Asked','Quoted','Paid (held)','Delivered'];
+  function card(id){var r=reqs[id],el=r.el,t=STAGES.map(function(s,i){return '<span class="'+(i<r.s?'done':i===r.s?'on':'')+'">'+s+'</span>'}).join('');
+    var body,acts='';
+    if(r.s===0){body='Waiting for Selene to reply with a price. You have not been charged.';acts='<button class="demo" data-adv="'+id+'">Demo: Selene replies</button>'}
+    else if(r.s===1){body='Selene quoted <b>€35</b>. "I can do that. Delivery in 3 days." You pay only if you accept.';acts='<button class="btn sm" data-adv="'+id+'">Pay €35 (held until delivery)</button><button class="btn ghost sm" data-cancel="'+id+'">No thanks</button>'}
+    else if(r.s===2){body='€35 is held by the payment provider. Selene is making it. If it is not delivered in 7 days you are refunded automatically.';acts='<button class="demo" data-adv="'+id+'">Demo: Selene delivers</button>'}
+    else if(r.s===3){body='Delivered. Find it under "Made for you" in the gallery. The €35 has been released to Selene.';acts='<button class="btn sm" data-go="members">Open gallery</button>'}
+    else{body='Request cancelled. Nothing was charged.'}
+    el.innerHTML='<h4><span>✦ '+esc(r.type)+' request</span><span class="chip">'+(r.s>3?'Cancelled':'€'+(r.s>=1?'35':'—'))+'</span></h4><p>“'+esc(r.text)+'”</p>'+(r.s>3?'':'<div class="track">'+t+'</div>')+'<p>'+body+'</p><div class="acts">'+acts+'</div>';msgs.scrollTop=msgs.scrollHeight}
+  $('#reqGo').onclick=function(){var t=$('#reqText').value.trim();if(!t){$('#reqText').focus();return}close($('#reqD'));
+    var id=++rid,el=add('','rq');reqs[id]={s:0,el:el,text:t,type:$('#seg [aria-pressed="true"]').textContent};card(id);$('#reqText').value=''};
+  msgs.addEventListener('click',function(e){var a=e.target.closest('[data-adv]'),c=e.target.closest('[data-cancel]');
+    if(a){var id=a.dataset.adv;reqs[id].s++;card(id);if(reqs[id].s===1)bubble('I like this idea! I sent you a price. No pressure at all.','them');if(reqs[id].s===3)bubble('It is ready. I hope you enjoy it.','them')}
+    if(c){reqs[c.dataset.cancel].s=4;card(c.dataset.cancel)}});
+  $('#reportBtn').onclick=function(){open($('#repD'))};$('#repX').onclick=function(){close($('#repD'))};$('#repGo').onclick=function(){close($('#repD'));add('Report sent to moderators. Thank you.','sys')};
+
+  var sd=store('sc2-dir');setDir(sd==='dusk'?'dusk':'calm');
 })();
 </script>
 </html>

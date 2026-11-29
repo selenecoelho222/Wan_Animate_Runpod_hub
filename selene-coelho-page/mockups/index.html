@@ -213,6 +213,8 @@ dialog textarea,dialog input[type=text]{width:100%;background:var(--bg);border:1
 .gatebox{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:color-mix(in srgb,var(--bg2) 82%,transparent)}
 .tile{background-size:cover;background-position:center}
 .band h2{font-size:clamp(30px,5vw,48px)}
+#members,#chat{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media print{#members,#chat{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 
@@ -367,7 +369,8 @@ dialog textarea,dialog input[type=text]{width:100%;background:var(--bg);border:1
       <div class="row"><span class="pill">Unlocked · 30 days left</span><button class="btn sm" data-go="chat">Open chat</button><button class="btn ghost sm" data-go="landing">Log out</button></div>
     </div>
     <h2 style="font-size:clamp(28px,5vw,42px)">Welcome in</h2>
-    <p class="sub" style="margin:6px 0 0">Newest first. Each item shows your member ID so leaks can be traced.</p>
+    <p class="sub" style="margin:6px 0 0">Newest first. Protected view: screenshots, recording, saving and sharing are blocked, and each item shows your member ID.</p>
+    <p class="sample" id="strikeNote" style="margin-top:8px">Demo: press PrintScreen (or Cmd+Shift+3/4/5), print, or switch to another window. The screen turns black. Three attempts end access.</p>
     <div class="filters" role="group" aria-label="Filter"><button data-f="all" aria-pressed="true">All</button><button data-f="photo" aria-pressed="false">Photos</button><button data-f="video" aria-pressed="false">Videos</button><button data-f="custom" aria-pressed="false">Made for you</button></div>
     <div class="grid" id="memGrid"></div>
     <p class="sample" style="margin-top:28px">Placeholders only. Items from your personal requests appear under "Made for you".</p>
@@ -419,6 +422,102 @@ dialog textarea,dialog input[type=text]{width:100%;background:var(--bg);border:1
 <!-- 6 LEGAL -->
 <section id="legal" class="screen wrap" hidden><div class="in"><div class="nav"><div class="brand"><span class="moon"></span>Selene Coelho</div><button class="btn ghost sm" data-go="landing">Back</button></div><div class="legal"><h2 id="lTitle"></h2><div class="ltabs" id="lTabs" role="group" aria-label="Legal pages"></div><div id="lBody"></div></div></div></section>
 
+<script>
+window.PROTECT_CFG={active:function(){var m=document.getElementById('members'),c=document.getElementById('chat');return !!((m&&!m.hidden)||(c&&!c.hidden))},
+  strike:function(){var n=(window.__strikes=(window.__strikes||0)+1),b=document.getElementById('strikeNote');if(b)b.textContent='Capture attempts blocked in this demo: '+n+' of 3';
+    if(n>=3){window.__strikes=0;if(b)b.textContent='Capture attempts blocked in this demo: 0 of 3';setTimeout(function(){window.__goLanding&&window.__goLanding()},1500)}}};
+/* Protected viewing layer. Deterrent, not DRM: a web page cannot truly stop OS screenshots or a photo of the screen.
+   What it does: blacks the screen on capture shortcuts, tab/app switch, print and focus loss; blocks save, drag, copy
+   and right-click; draws media on canvas with a member watermark; reports strikes to the server (3 strikes = pass revoked). */
+(function () {
+  var cfg = window.PROTECT_CFG || {};
+  var active = cfg.active || function () { return true; };
+  var ov = document.createElement('div');
+  ov.setAttribute('role', 'alert');
+  ov.style.cssText = 'position:fixed;inset:0;background:#000;color:#fff;z-index:2147483647;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;font:600 18px system-ui,sans-serif';
+  var msgEl = document.createElement('div'); ov.appendChild(msgEl);
+  document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(ov); });
+  if (document.body) document.body.appendChild(ov);
+  var timer = null;
+
+  function black(msg, ms) {
+    msgEl.textContent = msg || '';
+    ov.style.display = 'flex';
+    clearTimeout(timer);
+    if (ms) timer = setTimeout(maybeClear, ms);
+  }
+  function maybeClear() { if (document.visibilityState === 'visible' && document.hasFocus()) ov.style.display = 'none'; }
+  function strike(kind) {
+    if (cfg.strike) return cfg.strike(kind);
+    try {
+      fetch('/api/strike', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: kind }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j.revoked) { black('Access ended: screenshots are not allowed.'); setTimeout(function () { location.href = '/unlock'; }, 1500); } else if (j.strikes) { black('Capture blocked. Warning ' + j.strikes + ' of ' + j.max + '.', 4000); } })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  function clipWipe() { try { navigator.clipboard && navigator.clipboard.writeText(' ').catch(function () {}); } catch (e) {} }
+  function block(e) { if (active()) e.preventDefault(); }
+
+  ['contextmenu', 'dragstart', 'selectstart', 'copy', 'cut'].forEach(function (t) { document.addEventListener(t, block); });
+
+  function isCapture(e) {
+    var k = (e.key || '').toLowerCase();
+    if (e.key === 'PrintScreen' || e.code === 'PrintScreen') return true;
+    if (e.metaKey && e.shiftKey && ['3', '4', '5', 's'].indexOf(k) >= 0) return true;      // macOS, Windows Snip
+    if ((e.ctrlKey || e.metaKey) && ['p', 's'].indexOf(k) >= 0) return true;                 // print, save
+    if (e.altKey && e.key === 'PrintScreen') return true;
+    return false;
+  }
+  function onKey(e) {
+    if (!active() || !isCapture(e)) return;
+    e.preventDefault(); clipWipe();
+    black('Screenshots are not allowed here.', 4000);
+    // PrintScreen only fires keyup on Windows, so count it there; every other shortcut counts on keydown
+    var ps = e.key === 'PrintScreen' || e.code === 'PrintScreen';
+    if (ps ? e.type === 'keyup' : e.type === 'keydown') strike('shortcut');
+  }
+  document.addEventListener('keydown', onKey, true);
+  document.addEventListener('keyup', onKey, true);
+
+  // leaving the page or losing focus is how most capture tools start: hide everything
+  document.addEventListener('visibilitychange', function () {
+    if (!active()) return;
+    if (document.visibilityState === 'hidden') black('Paused'); else maybeClear();
+  });
+  window.addEventListener('blur', function () { if (active()) black('Paused. Click to continue.'); });
+  window.addEventListener('focus', maybeClear);
+  ov.addEventListener('click', maybeClear);
+  window.addEventListener('beforeprint', function () { if (active()) { black('Printing is not allowed.'); strike('print'); } });
+  // screen recording / capture start in some browsers
+  try {
+    if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
+      var orig = navigator.mediaDevices.getDisplayMedia.bind(navigator.mediaDevices);
+      navigator.mediaDevices.getDisplayMedia = function () { if (active()) { strike('record'); black('Screen recording is not allowed.', 4000); return Promise.reject(new DOMException('Blocked', 'NotAllowedError')); } return orig.apply(null, arguments); };
+    }
+  } catch (e) {}
+
+  // draw protected media on canvas: no <img> to save, watermark baked into the pixels
+  function drawAll() {
+    var mid = document.body.getAttribute('data-mid') || '';
+    [].forEach.call(document.querySelectorAll('canvas[data-src]'), function (cv) {
+      fetch(cv.dataset.src, { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        var url = URL.createObjectURL(b), im = new Image();
+        im.onload = function () {
+          var ctx = cv.getContext('2d'), w = cv.width, h = cv.height, s = Math.max(w / im.width, h / im.height);
+          ctx.drawImage(im, (w - im.width * s) / 2, (h - im.height * s) / 2, im.width * s, im.height * s);
+          ctx.save(); ctx.globalAlpha = .22; ctx.fillStyle = '#fff'; ctx.font = '600 ' + Math.round(w / 16) + 'px sans-serif'; ctx.rotate(-0.42);
+          for (var y = -h; y < h * 2; y += w / 4) for (var x = -w; x < w * 2; x += w / 1.6) ctx.fillText('MEMBER ' + mid, x, y);
+          ctx.restore(); URL.revokeObjectURL(url);
+        };
+        im.src = url;
+      }).catch(function () {});
+    });
+  }
+  if (document.readyState !== 'loading') drawAll(); else document.addEventListener('DOMContentLoaded', drawAll);
+})();
+
+</script>
 <script>
 (function(){
   var LEGAL={"order":["terms","privacy","dmca","records","report","contact"],"pages":{"terms":{"nav":"Terms","title":"Terms of Use","body":"\u003cp class=\"draft\">Draft template. Not legal advice. Fill in the bracketed details and have it reviewed by a lawyer who knows adult-content law in your country before launch.\u003c/p>\n\u003cp class=\"upd\">Last updated: [DATE]\u003c/p>\n\u003ch3>1. Who we are\u003c/h3>\u003cp>This site is run by [OPERATOR NAME] (\"we\", \"us\"), address [ADDRESS]. \"Selene Coelho\" is the name of the creator whose content is shown here.\u003c/p>\n\u003ch3>2. Adults only\u003c/h3>\u003cp>You may enter only if you are at least 18 years old, or the age of majority where you live, whichever is higher. This site contains sexually explicit material. By entering you confirm that you are an adult, that you choose to view it, and that viewing it is legal where you are. We may ask you to prove your age at any time and may block access if you cannot.\u003c/p>\n\u003ch3>3. Access passes\u003c/h3>\u003cp>You pay once for a pass (day, 30 days or lifetime, as listed at checkout). Passes do not renew automatically. A pass is personal to you and works on the device where you unlock it, plus any other device we allow. Prices are shown before you pay and include taxes where required.\u003c/p>\n\u003ch3>4. Refunds\u003c/h3>\u003cp>Because content is available immediately, passes are not refundable once unlocked, except where the law gives you a right to a refund or if the site fails to work as described. Contact us within [14] days if something went wrong.\u003c/p>\n\u003ch3>5. What you may not do\u003c/h3>\u003cul>\u003cli>Download, copy, record, screenshot, re-upload, sell or share any content.\u003c/li>\u003cli>Share your pass or log in details.\u003c/li>\u003cli>Remove or hide the watermark with your member ID.\u003c/li>\u003cli>Scrape the site or use bots.\u003c/li>\u003cli>Let anyone under 18 see the site.\u003c/li>\u003c/ul>\u003cp>Each item is watermarked with a member ID so leaks can be traced. If we find a leak we may cancel the pass without refund and take legal action.\u003c/p>\n\u003ch3>6. Ownership\u003c/h3>\u003cp>All content belongs to the creator or is used with permission. You get a private, non-transferable right to view it while your pass is valid.\u003c/p>\n\u003ch3>7. Ending access\u003c/h3>\u003cp>We may end a pass without refund if you break these terms. You may stop using the site at any time.\u003c/p>\n\u003ch3>8. Liability\u003c/h3>\u003cp>The site is provided \"as is\". To the extent the law allows, we are not liable for indirect loss. Nothing here limits rights you have by law as a consumer.\u003c/p>\n\u003ch3>9. Law and disputes\u003c/h3>\u003cp>These terms follow the law of [JURISDICTION]. Courts of [JURISDICTION] decide disputes, unless mandatory consumer law says otherwise.\u003c/p>"},"privacy":{"nav":"Privacy","title":"Privacy and Cookies","body":"\u003cp class=\"draft\">Draft template. Not legal advice. Fill in the bracketed details and have it reviewed by a lawyer who knows adult-content law in your country before launch.\u003c/p>\n\u003cp class=\"upd\">Last updated: [DATE]\u003c/p>\n\u003ch3>What we collect\u003c/h3>\u003cul>\u003cli>\u003cb>Age gate:\u003c/b> a signed cookie saying you confirmed your age. We do not store the date of birth you type.\u003c/li>\u003cli>\u003cb>Pass:\u003c/b> a signed cookie with your pass expiry and member ID.\u003c/li>\u003cli>\u003cb>Age verification:\u003c/b> [PROVIDER] checks your ID or face estimate. We receive only a yes or no result, not your ID.\u003c/li>\u003cli>\u003cb>Payment:\u003c/b> [PAYMENT PROVIDER] handles your card or payment details. We never see them. We keep the order, plan and amount.\u003c/li>\u003cli>\u003cb>Server logs:\u003c/b> IP address and request time, kept for [30] days to prevent fraud and leaks.\u003c/li>\u003c/ul>\n\u003ch3>What we do not do\u003c/h3>\u003cp>No advertising trackers, no third-party analytics, no selling of data. Bank statements show a neutral name: [BILLING DESCRIPTOR].\u003c/p>\n\u003ch3>Cookies\u003c/h3>\u003cp>Only the strictly necessary cookies above. They are HttpOnly and expire with your age confirmation (24 hours) or your pass.\u003c/p>\n\u003ch3>Your rights\u003c/h3>\u003cp>If you live in the EU, UK or similar, you can ask to see, correct, export or delete your data, and complain to your data authority. Write to [EMAIL]. We reply within 30 days.\u003c/p>\n\u003ch3>Who processes your data\u003c/h3>\u003cp>[OPERATOR NAME] is the controller. Processors: [HOSTING PROVIDER], [PAYMENT PROVIDER], [AGE VERIFICATION PROVIDER].\u003c/p>"},"dmca":{"nav":"DMCA and takedown","title":"DMCA and Takedown Policy","body":"\u003cp class=\"draft\">Draft template. Not legal advice. Fill in the bracketed details and have it reviewed by a lawyer who knows adult-content law in your country before launch.\u003c/p>\n\u003ch3>Copyright notices\u003c/h3>\u003cp>If you own a copyright that you believe is used here without permission, send our designated agent: your name and contact details, a description of the work, the exact URL, a statement that you act in good faith, a statement under penalty of perjury that the notice is accurate and that you are the owner or authorised, and your signature.\u003c/p>\n\u003cp>Designated agent: [AGENT NAME], [ADDRESS], [EMAIL].\u003c/p>\n\u003ch3>Counter-notice\u003c/h3>\u003cp>If you think content was removed by mistake, send a counter-notice with the same details and your consent to the local court. We will restore the content as the law requires.\u003c/p>\n\u003ch3>Repeat infringers\u003c/h3>\u003cp>We close the accounts of people who repeatedly infringe.\u003c/p>\n\u003ch3>Intimate images shared without consent\u003c/h3>\u003cp>If an intimate image or video of you appears here without your consent, write to [EMAIL] with the URL. We remove it as fast as we can, within 24 hours, and you do not need to prove copyright. The same goes for any content showing a person under 18: we remove it at once and report it to the authorities.\u003c/p>"},"records":{"nav":"Record-keeping statement","title":"Record-keeping Statement","body":"\u003cp class=\"draft\">Draft template. Not legal advice. Fill in the bracketed details and have it reviewed by a lawyer who knows adult-content law in your country before launch.\u003c/p>\n\u003cp>Every person shown on this site was at least 18 years old when the content was made. Before publishing, we check a government-issued photo ID for each performer and keep a copy together with a signed consent and release.\u003c/p>\n\u003cp>These records are held by the custodian of records: [CUSTODIAN NAME], [PHYSICAL ADDRESS, NOT A P.O. BOX], and are available for inspection as the law requires (for example 18 U.S.C. §2257 and 28 C.F.R. Part 75 where they apply).\u003c/p>\n\u003cp>This statement applies to all content on the site. Content made by third parties is not published here.\u003c/p>"},"report":{"nav":"Report content","title":"Report Content","body":"\u003cp class=\"draft\">Draft template. Not legal advice. Fill in the bracketed details and have it reviewed by a lawyer who knows adult-content law in your country before launch.\u003c/p>\n\u003cp>Tell us right away if you see something that should not be here. Write to \u003cb>[EMAIL]\u003c/b> with the link and a short note. Choose a subject line:\u003c/p>\n\u003cul>\u003cli>\u003cb>\"Underage\"\u003c/b>: anyone who looks or may be under 18. Removed immediately and reported.\u003c/li>\u003cli>\u003cb>\"No consent\"\u003c/b>: you are in a video or picture and did not agree. Removed within 24 hours.\u003c/li>\u003cli>\u003cb>\"Copyright\"\u003c/b>: see the DMCA page.\u003c/li>\u003cli>\u003cb>\"Other\"\u003c/b>: anything else that worries you.\u003c/li>\u003c/ul>\n\u003cp>In an emergency or if a child is at risk, contact your local police. In the EU you can also use the national hotline at inhope.org.\u003c/p>"},"contact":{"nav":"Contact","title":"Contact","body":"\u003cp class=\"draft\">Draft template. Not legal advice. Fill in the bracketed details and have it reviewed by a lawyer who knows adult-content law in your country before launch.\u003c/p>\n\u003cp>Support, billing, privacy and takedown requests: \u003cb>[EMAIL]\u003c/b>. We answer within [2] working days. For takedown requests we answer within 24 hours.\u003c/p>\n\u003cp>Operator: [OPERATOR NAME], [ADDRESS], [COUNTRY].\u003c/p>"}}};
@@ -514,7 +613,7 @@ dialog textarea,dialog input[type=text]{width:100%;background:var(--bg);border:1
     if(c){reqs[c.dataset.cancel].s=4;card(c.dataset.cancel)}});
   $('#reportBtn').onclick=function(){open($('#repD'))};$('#repX').onclick=function(){close($('#repD'))};$('#repGo').onclick=function(){close($('#repD'));add('Report sent to moderators. Thank you.','sys')};
 
-  var sd=store('sc3-dir');setDir(sd==='glow'?'glow':'velvet');
+  window.__goLanding=function(){setScreen('landing')};var sd=store('sc3-dir');setDir(sd==='glow'?'glow':'velvet');
 })();
 </script>
 </html>

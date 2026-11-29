@@ -16,20 +16,22 @@ const unsign = (s) => { if (!s) return null; const i = s.lastIndexOf('.'); if (i
 const cookies = (req) => Object.fromEntries((req.headers.cookie || '').split(/;\s*/).filter(Boolean).map((c) => { const i = c.indexOf('='); return [c.slice(0, i), c.slice(i + 1)]; }));
 const setCookie = (name, val, maxAge) => `${name}=${sign(val)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${SECURE}`;
 const isAdult = (req) => { const v = unsign(cookies(req).age); return !!v && +v > Date.now(); };
-const pass = (req) => { const v = unsign(cookies(req).pass); if (!v) return null; const [exp, id] = v.split('|'); return +exp > Date.now() ? { exp: +exp, id } : null; };
+const strikes = new Map(), revoked = new Set(); // in memory for now; move to a database before launch
+const MAX_STRIKES = 3;
+const pass = (req) => { const v = unsign(cookies(req).pass); if (!v) return null; const [exp, id] = v.split('|'); return +exp > Date.now() && !revoked.has(id) ? { exp: +exp, id } : null; };
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const head = (title) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="rating" content="RTA-5042-1996-1400-1577-RTA"><title>${esc(title)}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="/site.css"></head><body>`;
 const foot = () => `<footer><div class="wrap"><p>${LEGAL.order.map((k) => `<a href="/legal/${k}">${LEGAL.pages[k].nav}</a>`).join(' · ')}</p><p>All performers are 18 or older. Sexually explicit material for adults only. Labelled RTA.</p><p>© 2026 Selene Coelho</p></div></footer></body></html>`;
 const nav = (right) => `<div class="wrap"><div class="nav"><div class="brand"><span class="moon"></span>Selene Coelho</div><div>${right}</div></div></div>`;
-const tiles = (locked) => ITEMS.map((it, i) => `<div class="tile${locked ? ' locked' : ''}"><img src="/${locked ? 'preview' : 'media'}/${i}" alt="" draggable="false">${locked ? '<div class="lock">Locked<br>18+</div>' : ''}<div class="cap"><span>${it[0]}</span><span>${it[2]}</span></div></div>`).join('');
+const tiles = (locked) => ITEMS.map((it, i) => `<div class="tile${locked ? ' locked' : ''}">${locked ? `<img src="/preview/${i}" alt="" draggable="false">` : `<canvas class="art" data-src="/media/${i}" width="300" height="400" aria-label="${esc(it[0])}"></canvas>`}${locked ? '<div class="lock">Locked<br>18+</div>' : ''}<div class="cap"><span>${it[0]}</span><span>${it[2]}</span></div></div>`).join('');
 
 const legalPage = (k) => { const l = LEGAL.pages[k]; return head(l.title) + nav('<a class="btn ghost" href="/">Back</a>') + `<div class="wrap band legal"><h2>${esc(l.title)}</h2><nav class="ltabs">${LEGAL.order.map((x) => `<a href="/legal/${x}"${x === k ? ' aria-current="page"' : ''}>${LEGAL.pages[x].nav}</a>`).join('')}</nav>${l.body}</div>` + foot(); };
 const pages = {
   gate: (err) => head('Adults only') + `<main class="gate"><form class="gatebox" method="post" action="/gate"><div class="moon" style="--ms:72px"></div><span class="badge18">18+</span><h1>Adults only</h1><p>This page contains explicit adult material. Enter your date of birth. You must be 18 or older, or the age of majority where you live.</p><div class="dob"><input name="d" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required><input name="m" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required><input name="y" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required></div><label class="chk"><input type="checkbox" name="ok" value="1" required> I am an adult, I choose to view adult content, and it is legal where I live. I accept the Terms.</label><div class="err" role="alert">${esc(err || '')}</div><div class="cta"><button class="btn">Enter</button><a class="btn ghost" href="/leave">Leave</a></div><p class="fine">Development build: date-of-birth check only. Production adds provider-verified age checks.</p><p class="fine">${LEGAL.order.slice(0, 2).map((k) => `<a href="/legal/${k}">${LEGAL.pages[k].nav}</a>`).join(' · ')}</p></form></main></body></html>`,
   landing: () => head('Selene Coelho') + nav('<span class="badge18" style="font-size:12px">18+</span> <a class="btn" href="/unlock">Unlock</a>') + `<div class="wrap"><div class="hero"><div class="moon" style="--ms:160px"></div><div class="eyebrow">Private page · Adults only</div><h1>Selene Coelho</h1><p class="lead">Photos and videos I don't post anywhere else. One small payment opens the whole page. Nothing renews on its own.</p><div class="cta"><a class="btn" href="/unlock">Unlock the page · from €4.99</a></div></div></div><div class="wrap band"><h2>Behind the lock</h2><p class="sub">Previews are blurred on the server. The real files never reach your browser until you unlock.</p><div class="grid">${tiles(true)}</div></div>` + foot(),
   unlock: (msg) => head('Unlock') + nav('<a class="btn ghost" href="/">Back</a>') + `<div class="wrap band"><div class="eyebrow">Step 2 of 3</div><h2 style="font-size:clamp(34px,6vw,60px);margin-top:8px">Unlock Selene's page</h2><p class="sub">Pay once. Nothing renews.</p>${msg ? `<p class="err">${esc(msg)}</p>` : ''}<div class="plans">${Object.entries(PLANS).map(([k, p]) => `<form class="plan${k === 'month' ? ' pop' : ''}" method="post" action="/pay/mock"><h3>${p[0]}</h3><div class="price">${p[1]}</div><ul><li>All photo sets</li><li>Streaming only</li><li>Discreet billing</li></ul><input type="hidden" name="plan" value="${k}"><button class="btn${k === 'month' ? '' : ' ghost'}">Choose</button></form>`).join('')}</div></div>` + foot(),
-  members: (p) => head('Members') + nav(`<span class="pill">Unlocked · until ${new Date(p.exp).toISOString().slice(0, 10)}</span> <a class="btn ghost" href="/logout">Log out</a>`) + `<div class="wrap band"><h2>Welcome in</h2><p class="sub">Every image carries your member ID in its watermark.</p><div class="grid">${tiles(false)}</div></div>` + foot(),
+  members: (p) => head('Members').replace('<body>', `<body class="prot" data-mid="${esc(p.id)}">`) + nav(`<span class="pill">Unlocked · until ${new Date(p.exp).toISOString().slice(0, 10)}</span> <a class="btn ghost" href="/logout">Log out</a>`) + `<div class="wrap band"><h2>Welcome in</h2><p class="sub">Protected view. Screenshots, recording and sharing are blocked, and every image carries your member ID. Three capture attempts end your access.</p><div class="grid">${tiles(false)}</div></div><script src="/protect.js"></script>` + foot(),
 };
 
 function svg(i, label, blur, wm) { // placeholder cover; swap for real files later
@@ -39,7 +41,7 @@ function svg(i, label, blur, wm) { // placeholder cover; swap for real files lat
 
 const send = (res, code, body, type = 'text/html; charset=utf-8', extra = {}) => {
   res.writeHead(code, { 'Content-Type': type, 'X-Robots-Tag': 'noindex, nofollow, noarchive', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer',
-    'Content-Security-Policy': "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; frame-ancestors 'none'; form-action 'self'",
+    'Content-Security-Policy': "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob:; frame-ancestors 'none'; form-action 'self'",
     'Cache-Control': 'no-store', ...extra });
   res.end(body);
 };
@@ -54,6 +56,7 @@ http.createServer(async (req, res) => {
   try {
     if (p === '/site.css') return send(res, 200, fs.readFileSync(path.join(__dirname, 'public/site.css')), 'text/css', { 'Cache-Control': 'public, max-age=300' });
     let lm; if ((lm = p.match(/^\/legal\/([a-z]+)$/)) && LEGAL.pages[lm[1]]) return send(res, 200, legalPage(lm[1])); // text only, readable before the age gate
+    if (p === '/protect.js') return send(res, 200, fs.readFileSync(path.join(__dirname, 'public/protect.js')), 'application/javascript', { 'Cache-Control': 'no-cache' });
     if (p === '/leave') return redirect(res, 'https://www.google.com');
     if (p === '/logout') return redirect(res, '/', { 'Set-Cookie': 'pass=; Path=/; Max-Age=0' });
     if (p === '/gate') {
@@ -79,13 +82,20 @@ http.createServer(async (req, res) => {
       const exp = Date.now() + plan[2] * 1000, id = crypto.randomInt(10000, 99999);
       return redirect(res, '/members', { 'Set-Cookie': setCookie('pass', `${exp}|${id}`, plan[2]) });
     }
+    if (p === '/api/strike' && req.method === 'POST') {
+      const pa0 = pass(req); if (!pa0) return send(res, 401, '{}', 'application/json');
+      const n = (strikes.get(pa0.id) || 0) + 1; strikes.set(pa0.id, n);
+      console.log(`strike ${n}/${MAX_STRIKES} member ${pa0.id}`);
+      if (n >= MAX_STRIKES) { revoked.add(pa0.id); return send(res, 200, JSON.stringify({ revoked: true }), 'application/json', { 'Set-Cookie': 'pass=; Path=/; Max-Age=0' }); }
+      return send(res, 200, JSON.stringify({ strikes: n, max: MAX_STRIKES }), 'application/json');
+    }
     let m;
     if ((m = p.match(/^\/preview\/(\d)$/)) && ITEMS[+m[1]]) return send(res, 200, svg(+m[1], '', true), 'image/svg+xml');
     const pa = pass(req);
     if (p === '/members' || p.startsWith('/media/')) {
       if (!pa) return redirect(res, '/unlock');
       if (p === '/members') return send(res, 200, pages.members(pa));
-      if ((m = p.match(/^\/media\/(\d)$/)) && ITEMS[+m[1]]) return send(res, 200, svg(+m[1], '', false, pa.id), 'image/svg+xml', { 'Cache-Control': 'private, no-store' });
+      if ((m = p.match(/^\/media\/(\d)$/)) && ITEMS[+m[1]]) return send(res, 200, svg(+m[1], '', false, pa.id), 'image/svg+xml', { 'Cache-Control': 'private, no-store', 'Cross-Origin-Resource-Policy': 'same-origin', 'Content-Disposition': 'inline; filename="x"' });
     }
     send(res, 404, 'Not found', 'text/plain');
   } catch (e) { console.error(e); send(res, 500, 'Server error', 'text/plain'); }

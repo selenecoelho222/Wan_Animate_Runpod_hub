@@ -15,3 +15,11 @@ Locked, adults-only (18+) pay-to-unlock site. Phase 1: design mockups.
 - `noindex`, RTA label, CSP and no-store headers on every response.
 - `/pay/mock` works only with `ENABLE_MOCK_PAY=1`. A real provider replaces it later.
 - Production TODO: provider-verified age check, real media storage with signed expiring URLs, payment webhook, takedown/DMCA pages, legal text.
+
+## Screenshot protection (what is and is not possible)
+
+`site/public/protect.js` is a deterrent layer: black screen on capture shortcuts, tab/app switch, print and focus loss; blocks right-click, drag, copy and save; media drawn on canvas with a member watermark; 3 strikes revoke the pass.
+A web page cannot truly block OS screenshots or a phone photo of the screen. For a real "screenshot comes out black" result:
+1. Serve photos as DRM-protected video (Widevine/FairPlay/PlayReady via a DRM provider). Capture is black on most devices.
+2. Wrap the site in a native app (Android FLAG_SECURE, iOS capture detection).
+3. Keep the per-member watermark so any leak is traceable, and enforce it in the Terms.

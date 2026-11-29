@@ -18,6 +18,8 @@ const setCookie = (name, val, maxAge) => `${name}=${sign(val)}; Path=/; HttpOnly
 const isAdult = (req) => { const v = unsign(cookies(req).age); return !!v && +v > Date.now(); };
 const strikes = new Map(), revoked = new Set(); // in memory for now; move to a database before launch
 const MAX_STRIKES = 3;
+// Owner alert. Set NOTIFY_WEBHOOK_URL to a Slack, Discord or Telegram-bridge incoming webhook. Sends text only, no personal data beyond the member ID.
+const notify = (text) => { const u = process.env.NOTIFY_WEBHOOK_URL; if (!u) return; fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, content: text }) }).catch(() => {}); };
 const pass = (req) => { const v = unsign(cookies(req).pass); if (!v) return null; const [exp, id] = v.split('|'); return +exp > Date.now() && !revoked.has(id) ? { exp: +exp, id } : null; };
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -86,6 +88,7 @@ http.createServer(async (req, res) => {
       const pa0 = pass(req); if (!pa0) return send(res, 401, '{}', 'application/json');
       const n = (strikes.get(pa0.id) || 0) + 1; strikes.set(pa0.id, n);
       console.log(`strike ${n}/${MAX_STRIKES} member ${pa0.id}`);
+      notify(`Capture attempt by member ${pa0.id}: strike ${n}/${MAX_STRIKES}${n >= MAX_STRIKES ? ' (access revoked)' : ''}`);
       if (n >= MAX_STRIKES) { revoked.add(pa0.id); return send(res, 200, JSON.stringify({ revoked: true }), 'application/json', { 'Set-Cookie': 'pass=; Path=/; Max-Age=0' }); }
       return send(res, 200, JSON.stringify({ strikes: n, max: MAX_STRIKES }), 'application/json');
     }
